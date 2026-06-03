@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RailGuide | Travel Insurance Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#fffbff",
+                        "on-surface": "#111c2d",
+                        "surface": "#f9f9ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#e3dfff",
+                        "inverse-on-surface": "#ecf1ff",
+                        "tertiary-container": "#74747e",
+                        "on-primary-fixed": "#07006c",
+                        "on-tertiary-fixed-variant": "#46464f",
+                        "inverse-primary": "#c0c1ff",
+                        "secondary": "#4e45d5",
+                        "primary-fixed": "#e1e0ff",
+                        "outline-variant": "#c7c4d7",
+                        "surface-dim": "#cfdaf2",
+                        "on-secondary-fixed": "#100069",
+                        "surface-subtle": "#F8FAFC",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-tertiary-fixed": "#1a1b23",
+                        "surface-container": "#e7eeff",
+                        "on-background": "#111c2d",
+                        "warning": "#F59E0B",
+                        "surface-bright": "#f9f9ff",
+                        "surface-container-low": "#f0f3ff",
+                        "background": "#f9f9ff",
+                        "primary-container": "#6063ee",
+                        "outline": "#767586",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#dee8ff",
+                        "tertiary-fixed": "#e3e1ed",
+                        "on-secondary-fixed-variant": "#372abf",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#263143",
+                        "error": "#EF4444",
+                        "info": "#3B82F6",
+                        "success": "#10B981",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#d8e3fb",
+                        "secondary-container": "#6860ef",
+                        "on-tertiary-container": "#fffbff",
+                        "on-surface-variant": "#464554",
+                        "primary": "#4648d4",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#494bd6",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "tertiary-fixed-dim": "#c7c5d1",
+                        "on-primary-container": "#fffbff",
+                        "border-low-contrast": "#E2E8F0",
+                        "tertiary": "#5b5b65"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "margin-desktop": "64px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md">
+<!-- TopNavBar -->
+<nav class="w-full h-16 bg-surface-container-lowest shadow-sm border-b border-border-low-contrast sticky top-0 z-50">
+<div class="flex justify-between items-center px-gutter max-w-[1200px] mx-auto h-full">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">RailGuide</span>
+<div class="hidden md:flex gap-lg ml-xl">
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Bookings</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Schedules</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Stations</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">help_outline</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile photo" data-alt="A professional close-up portrait of a young adult male with a friendly expression. He is photographed in a bright, modern studio with soft, even lighting that emphasizes a clean and corporate aesthetic. The background is a blurred, high-key neutral gray, maintaining a minimalist and high-end feel consistent with a premium travel application's user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq9MEckfPsfj0MCQxlIcxBCqse3nALyCXN_WHZhZzCtfs45EyuYv0clRKcKOAto5QV-XgJn-grCLAMvG8uuzGnOdU18DL5QZCrl33UNf3ubUhQbiuce6quJ5ZC-IdxuYnzLEvMeJbfq4nJZ1L-shOpDsNDG4y6-z-dGdd12Jw35KSqoA6FkmbaGZHYFGqMhyF3fSrdNYtl8x_fF00WZQk99Va88ttjoW-vR-bjP_DOA9aqk2WN1ozyd7HYkTNCrNy1TAYiyNU4Hfs"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-[1200px] mx-auto px-gutter py-2xl">
+<!-- Hero Section -->
+<header class="mb-2xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div>
+<span class="text-primary font-label-md uppercase tracking-wider mb-xs block">Travel Protection</span>
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Travel with confidence.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-sm max-w-2xl">Comprehensive coverage designed for the modern rail traveler. Partnering with global leaders to ensure your journey stays on track, no matter what happens.</p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="text-body-sm text-on-surface-variant">Insurance Partner:</span>
+<img alt="Partner Logo" class="h-8 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADWxMLxJeoWgHrXwF2OlPTl8vsKgRGJpcYdQJmMtDIepZzzM_rPMCL807ULDOFUvPC84yoAogTBTb73_38azvPAm04FUYV6YPDj2lSAT3noy-kqNbRNH_4448VpDbCvbvLkn2mfvxp0Dt0GbspJi09XWJV5_6vg5bpLisp_9r9CQAtGzZ8CBMR2xT6-R89c6BkFltu37MQqr85GZSQND4ah6AvGwMZCPfklr--RWQFFQ6u8QDDZMvw5hSGEx5TsiSA_cLEJ6K1HUw"/>
+</div>
+</div>
+</header>
+<!-- Bento Grid Coverage Details -->
+<section class="bento-grid mb-2xl">
+<!-- Major Coverage Card -->
+<div class="col-span-12 md:col-span-8 bg-surface-container-lowest border border-border-low-contrast rounded-xl p-xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between mb-lg">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-sm" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+<h2 class="font-headline-md text-headline-md">Accidents &amp; Medical</h2>
+</div>
+<div class="bg-success/10 text-success px-md py-xs rounded-full font-label-md">Up to $50,000</div>
+</div>
+<p class="font-body-md text-on-surface-variant mb-xl">Immediate 24/7 medical assistance for injuries sustained during your rail journey. We cover emergency hospital visits, prescriptions, and medical transport to the nearest facility.</p>
+<ul class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<li class="flex items-center gap-sm font-body-sm text-on-surface"><span class="material-symbols-outlined text-success text-sm">check_circle</span> Emergency dental treatment</li>
+<li class="flex items-center gap-sm font-body-sm text-on-surface"><span class="material-symbols-outlined text-success text-sm">check_circle</span> Hospital daily cash allowance</li>
+<li class="flex items-center gap-sm font-body-sm text-on-surface"><span class="material-symbols-outlined text-success text-sm">check_circle</span> Family visit expenses</li>
+<li class="flex items-center gap-sm font-body-sm text-on-surface"><span class="material-symbols-outlined text-success text-sm">check_circle</span> Post-accident rehabilitation</li>
+</ul>
+</div>
+<!-- Delays Card -->
+<div class="col-span-12 md:col-span-4 bg-primary-container text-on-primary-container rounded-xl p-xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-4xl mb-sm">schedule</span>
+<h2 class="font-headline-md text-headline-md mb-sm">Travel Delays</h2>
+<p class="font-body-sm opacity-90">Get reimbursed for meals and accommodation if your train is delayed by more than 4 hours.</p>
+</div>
+<div class="mt-lg pt-lg border-t border-white/20">
+<div class="text-3xl font-bold">$200</div>
+<div class="text-xs uppercase tracking-widest opacity-80">Per delay instance</div>
+</div>
+</div>
+<!-- Baggage Loss Card -->
+<div class="col-span-12 md:col-span-5 bg-surface-container-high rounded-xl p-xl border border-border-low-contrast overflow-hidden relative">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-primary text-4xl mb-sm">luggage</span>
+<h2 class="font-headline-md text-headline-md mb-sm">Baggage &amp; Personal Items</h2>
+<p class="font-body-sm text-on-surface-variant">Coverage for lost, stolen, or damaged luggage including electronics and valuables up to $1,500 total.</p>
+</div>
+<div class="absolute -bottom-4 -right-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]">shopping_bag</span>
+</div>
+</div>
+<!-- Quick Claim Card -->
+<div class="col-span-12 md:col-span-7 bg-surface-container-lowest border border-border-low-contrast rounded-xl p-xl shadow-sm">
+<div class="flex flex-col md:flex-row gap-xl items-center">
+<div class="flex-1">
+<h2 class="font-headline-md text-headline-md mb-sm">Instant Claims</h2>
+<p class="font-body-sm text-on-surface-variant mb-md">Our mobile app allows for one-touch claims. Simply upload your delay certificate or medical receipt and get processed in under 24 hours.</p>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md hover:bg-secondary transition-colors">Start a Claim</button>
+</div>
+<div class="w-full md:w-1/3">
+<img alt="Mobile App Claims" class="rounded-lg shadow-sm" data-alt="A high-quality lifestyle photograph showing a person's hand holding a sleek, modern smartphone. The screen displays a clean, purple-themed insurance claim interface with a large 'Submit' button. The background is a sun-drenched, blurry train station interior with soft, natural morning light, emphasizing ease of use and convenience for travelers on the move." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCnvJbkhLTMAo_XaUi4PdYVY3FoDIxDQ6I6mAYrE7rK_o8QiAzv9Fyojsc5pTEQ0aQgf2V10RKE9Ae2s9xrkkCZ2X8aFLwKGJxk3jMaBf5pnPKqXkEbnWrvRMIdQ4aFl3NjaErHkubC14KGyt5TW1K5NSlAOsWnuvhhcP8356X5Atp9nvJjZGggD066FhSpqE4S4pvjC0kUqN6f3uFspgq0Xo062WM75nhEkKKk5gf_WpxEOJuPD6Y_qFMD6VS77jKcqBGXgYgMVw"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Claim Process Steps -->
+<section class="mb-2xl bg-surface-container-low rounded-2xl p-xl">
+<h2 class="font-headline-md text-headline-md text-center mb-2xl">Simple 3-Step Claim Process</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xl relative">
+<!-- Connectors for Desktop -->
+<div class="hidden md:block absolute top-12 left-[25%] right-[25%] h-0.5 border-t-2 border-dashed border-outline-variant"></div>
+<div class="relative flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-surface-container-lowest border-2 border-primary rounded-full flex items-center justify-center mb-md z-10">
+<span class="material-symbols-outlined text-primary">photo_camera</span>
+</div>
+<h3 class="font-label-md text-lg mb-xs">1. Document</h3>
+<p class="font-body-sm text-on-surface-variant">Snap a photo of your receipts, police reports, or medical documents.</p>
+</div>
+<div class="relative flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-surface-container-lowest border-2 border-primary rounded-full flex items-center justify-center mb-md z-10">
+<span class="material-symbols-outlined text-primary">send</span>
+</div>
+<h3 class="font-label-md text-lg mb-xs">2. Submit</h3>
+<p class="font-body-sm text-on-surface-variant">Fill out the quick form in your RailGuide dashboard or mobile app.</p>
+</div>
+<div class="relative flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-surface-container-lowest border-2 border-primary rounded-full flex items-center justify-center mb-md z-10">
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<h3 class="font-label-md text-lg mb-xs">3. Get Paid</h3>
+<p class="font-body-sm text-on-surface-variant">Funds are transferred directly to your original payment method within 3 days.</p>
+</div>
+</div>
+</section>
+<!-- Support and FAQ -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-2xl">
+<div>
+<h2 class="font-headline-md text-headline-md mb-lg">Need Assistance?</h2>
+<div class="space-y-md">
+<div class="flex items-start gap-md p-md bg-surface-container-lowest border border-border-low-contrast rounded-xl">
+<span class="material-symbols-outlined text-primary mt-1">phone_in_talk</span>
+<div>
+<p class="font-label-md">24/7 Support Line</p>
+<p class="font-body-sm text-on-surface-variant">+1 (800) 555-RAIL</p>
+<p class="text-xs text-outline mt-1 italic">Free for active policy holders</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-surface-container-lowest border border-border-low-contrast rounded-xl">
+<span class="material-symbols-outlined text-primary mt-1">mail</span>
+<div>
+<p class="font-label-md">Claims Email</p>
+<p class="font-body-sm text-on-surface-variant">claims@railguide.com</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md bg-surface-container-lowest border border-border-low-contrast rounded-xl">
+<span class="material-symbols-outlined text-primary mt-1">chat</span>
+<div>
+<p class="font-label-md">WhatsApp Support</p>
+<p class="font-body-sm text-on-surface-variant">+44 20 7946 0000</p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md mb-lg">Frequently Asked Questions</h2>
+<div class="space-y-sm">
+<details class="group bg-surface-container-lowest border border-border-low-contrast rounded-lg overflow-hidden">
+<summary class="flex justify-between items-center p-md cursor-pointer hover:bg-surface-container transition-colors">
+<span class="font-label-md">When should I purchase the insurance?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="p-md pt-0 text-body-sm text-on-surface-variant">
+                            Insurance must be added at the time of booking or at least 24 hours before your journey begins.
+                        </div>
+</details>
+<details class="group bg-surface-container-lowest border border-border-low-contrast rounded-lg overflow-hidden">
+<summary class="flex justify-between items-center p-md cursor-pointer hover:bg-surface-container transition-colors">
+<span class="font-label-md">Is missed connection covered?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="p-md pt-0 text-body-sm text-on-surface-variant">
+                            Yes, if the delay is caused by a preceding train on your itinerary being late.
+                        </div>
+</details>
+<details class="group bg-surface-container-lowest border border-border-low-contrast rounded-lg overflow-hidden">
+<summary class="flex justify-between items-center p-md cursor-pointer hover:bg-surface-container transition-colors">
+<span class="font-label-md">Can I cancel my policy?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="p-md pt-0 text-body-sm text-on-surface-variant">
+                            Policies are fully refundable up to 48 hours before the trip, provided no claim has been filed.
+                        </div>
+</details>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl bg-surface-container-low border-t border-border-low-contrast">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-[1200px] mx-auto gap-md">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-headline-md text-headline-md font-bold text-primary">RailGuide</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">© 2024 RailGuide. All rights reserved.</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple interactivity for the details/summary accordion hover effects
+        document.querySelectorAll('details').forEach((el) => {
+            el.addEventListener('toggle', () => {
+                if (el.open) {
+                    document.querySelectorAll('details').forEach((other) => {
+                        if (other !== el) other.removeAttribute('open');
+                    });
+                }
+            });
+        });
+    </script>
+</body></html>

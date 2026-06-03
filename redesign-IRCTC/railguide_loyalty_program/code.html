@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RailGuide - Loyalty Program</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "success": "#10B981",
+                    "on-secondary-container": "#fffbff",
+                    "on-tertiary-fixed": "#1a1b23",
+                    "error": "#EF4444",
+                    "secondary-fixed": "#e3dfff",
+                    "info": "#3B82F6",
+                    "on-surface": "#111c2d",
+                    "on-primary-container": "#fffbff",
+                    "tertiary": "#5b5b65",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#d8e3fb",
+                    "tertiary-fixed-dim": "#c7c5d1",
+                    "surface-dim": "#cfdaf2",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-variant": "#d8e3fb",
+                    "surface-tint": "#494bd6",
+                    "warning": "#F59E0B",
+                    "inverse-surface": "#263143",
+                    "on-error": "#ffffff",
+                    "surface-subtle": "#F8FAFC",
+                    "primary-container": "#6063ee",
+                    "on-secondary-fixed-variant": "#372abf",
+                    "on-primary": "#ffffff",
+                    "outline": "#767586",
+                    "on-error-container": "#93000a",
+                    "background": "#f9f9ff",
+                    "on-primary-fixed": "#07006c",
+                    "surface-container-low": "#f0f3ff",
+                    "primary-fixed": "#e1e0ff",
+                    "tertiary-fixed": "#e3e1ed",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#dee8ff",
+                    "secondary-fixed-dim": "#c3c0ff",
+                    "primary": "#4648d4",
+                    "on-surface-variant": "#464554",
+                    "secondary": "#4e45d5",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "secondary-container": "#6860ef",
+                    "error-container": "#ffdad6",
+                    "surface": "#f9f9ff",
+                    "surface-container": "#e7eeff",
+                    "on-secondary-fixed": "#100069",
+                    "inverse-on-surface": "#ecf1ff",
+                    "on-tertiary-fixed-variant": "#46464f",
+                    "on-background": "#111c2d",
+                    "outline-variant": "#c7c4d7",
+                    "inverse-primary": "#c0c1ff",
+                    "border-low-contrast": "#E2E8F0",
+                    "surface-bright": "#f9f9ff",
+                    "tertiary-container": "#74747e",
+                    "primary-fixed-dim": "#c0c1ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "gutter": "24px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "16px",
+                    "2xl": "48px",
+                    "md": "16px",
+                    "base": "8px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-xl": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "headline-lg": ["Manrope"],
+                    "body-sm": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .rail-glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-low-contrast shadow-sm sticky top-0 z-40 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">train</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">RailGuide</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</button>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-72px)] w-64 sticky top-[72px] bg-surface border-r border-low-contrast py-lg">
+<nav class="flex flex-col gap-1">
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low px-4 py-3 mx-2 rounded-lg active:translate-x-1 transition-transform flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-body-md text-body-md">Home</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low px-4 py-3 mx-2 rounded-lg active:translate-x-1 transition-transform flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">train</span>
+<span class="font-body-md text-body-md">My Trips</span>
+</a>
+<a class="bg-primary-container text-on-primary-container font-semibold rounded-lg mx-2 px-4 py-3 active:translate-x-1 transition-transform flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-body-md text-body-md">Loyalty Program</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low px-4 py-3 mx-2 rounded-lg active:translate-x-1 transition-transform flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Help Center</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low px-4 py-3 mx-2 rounded-lg active:translate-x-1 transition-transform flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-6 py-4">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+<img alt="User Profile Picture" class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a person with a warm, friendly smile, set against a blurred urban background. The lighting is soft and natural, emphasizing a clean and trustworthy appearance. The image reflects a corporate yet approachable modern aesthetic with balanced saturation and clear detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9il9lHFQjPze0cg-Y7hxR8VpF6N5qMad7pzJ1PtgYHULdagupvxwOSKUHvLxS8y9bKj6UyHqKyuiP1yilhdJ-020aXqgAnUgyrVn_xRh2MCAG-M8I4V316veUIZ-kKaDqyHA2gfG--hGT7qQrJvf9YDxhZWeaREKJtG2PH9weK9iK8WsQ_pLbZcpFbW4FOzme84ivOuViklrGXWfSgHT9Gf4bCmo2oWUr2LLVxygeTpSfJSIF0F2qjjZSHpc829OPPbv7KCkGDFk"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Alex Rivers</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Premium Member</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 px-margin-mobile md:px-margin-desktop py-lg pb-32 lg:pb-lg">
+<!-- Hero Bento Header -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+<!-- Points Balance Card -->
+<div class="md:col-span-8 relative overflow-hidden bg-primary text-on-primary rounded-xl p-xl shadow-lg group">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-white/10 rounded-full blur-3xl group-hover:scale-110 transition-transform duration-700"></div>
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-white/80 mb-2 uppercase tracking-widest">Total RailPoints</p>
+<h2 class="font-headline-xl text-headline-xl mb-4">12,450</h2>
+<div class="flex flex-wrap gap-4 mt-6">
+<button class="bg-white text-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:bg-secondary-fixed transition-colors active:scale-95">Redeem Points</button>
+<button class="border border-white/30 hover:bg-white/10 px-6 py-3 rounded-lg font-label-md text-label-md transition-colors active:scale-95">Points History</button>
+</div>
+</div>
+<div class="absolute bottom-4 right-8 opacity-20">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+</div>
+<!-- Level Card -->
+<div class="md:col-span-4 bg-white border border-low-contrast rounded-xl p-xl flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="bg-warning/10 text-warning px-3 py-1 rounded-full font-label-sm text-label-sm font-bold">GOLD TIER</span>
+<span class="material-symbols-outlined text-warning">workspace_premium</span>
+</div>
+<p class="font-headline-md text-headline-md mb-1">Gold Level</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2,550 points until Platinum</p>
+</div>
+<div class="mt-8">
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden mb-2">
+<div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 72%;"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Silver</span>
+<span class="text-primary font-bold">Gold</span>
+<span>Platinum</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Redemption Options -->
+<div class="mb-xl">
+<h3 class="font-headline-md text-headline-md mb-lg">Exclusive Rewards</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Reward 1 -->
+<div class="bg-white border border-low-contrast rounded-xl overflow-hidden hover:shadow-md transition-all group">
+<div class="h-40 overflow-hidden relative">
+<img alt="Ticket Discount" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, minimalist high-speed train window view with blurred countryside scenery at sunset. The lighting is warm and golden, creating a sense of luxury and swift movement. The visual style is modern, with high-quality focus on the sleek interior textures of the train carriage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcOhJ5xnDPCYqdm9aKD34dkNzjOu2Lxl-z4C71u13QnhSN6QINc8dGJX_za3TOb-qoRvAmBa6Up8gllD_UOOa99Xt7fzfaNOUhIV_jLvP5qjHYfH0BRx_kGKKqV6D33UwXHUhlC8mZ4Wuig6sHzpywINWCr3qxrG_vJlH2tcqOYXj4aLNW3Gi580lR0tbdgeV8ZsmaKVuDY4BnNUGuHJyqfXnrhKBNtm7mImyLadPtLfhFAS3vxtuX-ymPgwOn1sfzTm2S5WYZQCg"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-lg">
+<p class="text-primary font-bold font-label-sm text-label-sm">5,000 pts</p>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-[18px] mb-2">25% Off First Class</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Redeem for a one-time discount on any First Class booking nationwide.</p>
+<button class="w-full border-2 border-primary text-primary font-label-md text-label-md py-2 rounded-lg hover:bg-primary-container hover:text-white transition-all">Redeem Now</button>
+</div>
+</div>
+<!-- Reward 2 -->
+<div class="bg-white border border-low-contrast rounded-xl overflow-hidden hover:shadow-md transition-all group">
+<div class="h-40 overflow-hidden relative">
+<img alt="Catering Voucher" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A gourmet coffee and a freshly baked pastry served on a minimalist white table in a modern train bistro car. Bright morning sunlight streams through the window, casting long, soft shadows. The aesthetic is clean, professional, and sophisticated, emphasizing culinary quality and travel comfort." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrWumJWIzGBEFo0MTB09UDGJTQjkMikO7vX8Ii9SIMxK6KR6ymkGTxtEdeFWARIBxO-hoawjfcRa-PC2g334-m0rrOwnrydL_6oRjWSfZsRJ9nuCWZJZcLomSlVN_MfnGi3NyqKpL0w4K17c0lZk41YVIzave-y0k3BlriHT3Jr8_Id40Y8lJHtakYv0U6klQGdcOBVG-uhY8hNnLS8ZkbuFL0MRlsJfjmG7Yrake3jPRXNWKs1GTfG49_7iKeQol-sM34HH-0_KQ"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-lg">
+<p class="text-primary font-bold font-label-sm text-label-sm">1,200 pts</p>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-[18px] mb-2">$15 E-Catering Voucher</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Enjoy gourmet snacks and beverages delivered right to your seat during your next trip.</p>
+<button class="w-full border-2 border-primary text-primary font-label-md text-label-md py-2 rounded-lg hover:bg-primary-container hover:text-white transition-all">Redeem Now</button>
+</div>
+</div>
+<!-- Reward 3 -->
+<div class="bg-white border border-low-contrast rounded-xl overflow-hidden hover:shadow-md transition-all group">
+<div class="h-40 overflow-hidden relative">
+<img alt="Lounge Access" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An exclusive, quiet airport or train station executive lounge with plush navy blue armchairs and warm ambient lighting. The atmosphere is serene and private, featuring modern architectural lines and a view of a rainy evening outside through large glass panes. The image conveys a high-end, elite travel experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD51SHI7Tgp3XcQrn7sATemZNEGIw4VEvIPkXK9k5QcE_UE4bpZk5GRDfjKOwyS99DcKgDO_1GhKdhxDWmCQX1umpZgRclib5u3V-8HQHQ4eS94lmewAYdcExBIhuHSGQtZd7_ADeJ23OF4wirr374dqbt25QDvHeWvGnyaHt-P4SXK6rvw4QpByN420tCcPR-uAUpPskR6BJNU6nir-G0Qj6nu3GWRl2j3Q97dM_DjKv41pNHTnKcwCYck0CoHclu4lejUchbZ7Rs"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-lg">
+<p class="text-primary font-bold font-label-sm text-label-sm">3,500 pts</p>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-[18px] mb-2">Lounge Access Pass</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Single-use entry to any RailGuide Premium Lounge with complimentary drinks and Wi-Fi.</p>
+<button class="w-full border-2 border-primary text-primary font-label-md text-label-md py-2 rounded-lg hover:bg-primary-container hover:text-white transition-all">Redeem Now</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Earnings Table -->
+<div class="bg-white border border-low-contrast rounded-xl overflow-hidden shadow-sm">
+<div class="p-md border-b border-low-contrast flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-md text-[20px]">Recent Activity</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">Trip / Action</th>
+<th class="px-6 py-4">Date</th>
+<th class="px-6 py-4">Category</th>
+<th class="px-6 py-4 text-right">Points</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-low-contrast">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container/20 text-primary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-[20px]">directions_railway</span>
+</div>
+<span class="font-body-md text-body-md font-semibold">London to Manchester</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm">Oct 24, 2023</td>
+<td class="px-6 py-4 font-body-sm text-body-sm">Travel</td>
+<td class="px-6 py-4 text-right font-body-md text-body-md font-bold text-success">+450</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-secondary-container/20 text-secondary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<span class="font-body-md text-body-md font-semibold">Onboard Bistro Purchase</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm">Oct 24, 2023</td>
+<td class="px-6 py-4 font-body-sm text-body-sm">Catering</td>
+<td class="px-6 py-4 text-right font-body-md text-body-md font-bold text-success">+35</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-warning/10 text-warning flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-[20px]">card_membership</span>
+</div>
+<span class="font-body-md text-body-md font-semibold">Annual Renewal Bonus</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm">Oct 20, 2023</td>
+<td class="px-6 py-4 font-body-sm text-body-sm">Bonus</td>
+<td class="px-6 py-4 text-right font-body-md text-body-md font-bold text-success">+1,000</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-error/10 text-error flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</div>
+<span class="font-body-md text-body-md font-semibold">Gift Card Redemption</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm">Oct 15, 2023</td>
+<td class="px-6 py-4 font-body-sm text-body-sm">Redeem</td>
+<td class="px-6 py-4 text-right font-body-md text-body-md font-bold text-error">-2,000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface border-t border-low-contrast md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-sm text-label-sm">Rewards</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Account</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for point counter animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const counter = document.querySelector('h2.font-headline-xl');
+            if (counter) {
+                let start = 12000;
+                let target = 12450;
+                let duration = 1500;
+                let startTime = null;
+
+                function animate(currentTime) {
+                    if (!startTime) startTime = currentTime;
+                    let progress = Math.min((currentTime - startTime) / duration, 1);
+                    counter.innerText = Math.floor(progress * (target - start) + start).toLocaleString();
+                    if (progress < 1) {
+                        requestAnimationFrame(animate);
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+        });
+    </script>
+</body></html>

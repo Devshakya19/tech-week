@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Refund &amp; Cancellation Policy | RailGuide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#fffbff",
+                        "on-surface": "#111c2d",
+                        "surface": "#f9f9ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#e3dfff",
+                        "inverse-on-surface": "#ecf1ff",
+                        "tertiary-container": "#74747e",
+                        "on-primary-fixed": "#07006c",
+                        "on-tertiary-fixed-variant": "#46464f",
+                        "inverse-primary": "#c0c1ff",
+                        "secondary": "#4e45d5",
+                        "primary-fixed": "#e1e0ff",
+                        "outline-variant": "#c7c4d7",
+                        "surface-dim": "#cfdaf2",
+                        "on-secondary-fixed": "#100069",
+                        "surface-subtle": "#F8FAFC",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-tertiary-fixed": "#1a1b23",
+                        "surface-container": "#e7eeff",
+                        "on-background": "#111c2d",
+                        "warning": "#F59E0B",
+                        "surface-bright": "#f9f9ff",
+                        "surface-container-low": "#f0f3ff",
+                        "background": "#f9f9ff",
+                        "primary-container": "#6063ee",
+                        "outline": "#767586",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#dee8ff",
+                        "tertiary-fixed": "#e3e1ed",
+                        "on-secondary-fixed-variant": "#372abf",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#263143",
+                        "error": "#EF4444",
+                        "info": "#3B82F6",
+                        "success": "#10B981",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#d8e3fb",
+                        "secondary-container": "#6860ef",
+                        "on-tertiary-container": "#fffbff",
+                        "on-surface-variant": "#464554",
+                        "primary": "#4648d4",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#494bd6",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "tertiary-fixed-dim": "#c7c5d1",
+                        "on-primary-container": "#fffbff",
+                        "border-low-contrast": "#E2E8F0",
+                        "tertiary": "#5b5b65"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "margin-desktop": "64px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .section-hidden { display: none; }
+        .section-active { display: block; animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-border-low-contrast dark:border-outline-variant shadow-sm w-full h-16 sticky top-0 z-50">
+<div class="flex justify-between items-center px-gutter max-w-[1200px] mx-auto h-full">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">RailGuide</span>
+</div>
+<nav class="hidden md:flex gap-lg h-full items-center">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Bookings</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Schedules</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Stations</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary p-2 rounded-full hover:bg-surface-container-low transition-colors">notifications</button>
+<button class="material-symbols-outlined text-primary p-2 rounded-full hover:bg-surface-container-low transition-colors">help_outline</button>
+<img alt="User profile photo" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A professional close-up portrait of a man with a friendly expression, set against a blurred corporate office background. The lighting is soft and natural, emphasizing a light-mode aesthetic with clean white and soft blue tones. The image style is high-quality photography, conveying reliability and professionalism in a modern business context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx6uqDOjbsJXmxW9Kw65__LQOMwbQY7kA6POCZoEvHSPW5dbF_NaANLZ8R_FD4KH5rqr5Liv6Pw_doVdsZdlVzGdc2fbPsYGDqW0AKnwAKkQFPbQgqv5xSC-64jUYxH0kj67tRjpfDaTpWTmvuhKjnDlVe7Ni_IPPLW-MQ_4MayTAj_ZEKOU1oQFX1hkX6fedNqP8STefx7_mEYJI8kf44mKmtxzObriAgD7UPi9bChcS_SZEGayhHt95LXfoPRt_6Uv3uyp2izOs"/>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-gutter py-xl min-h-screen">
+<!-- Hero Section -->
+<section class="mb-2xl">
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-sm">Refund &amp; Cancellation Policy</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Ensuring precision and ease in every journey. Review our comprehensive guidelines for ticket modifications, cancellations, and refund processing.
+            </p>
+</section>
+<div class="flex flex-col md:flex-row gap-xl">
+<!-- Navigation Sidebar (Desktop) -->
+<aside class="md:w-72 shrink-0">
+<nav class="flex flex-col gap-xs sticky top-24">
+<button class="nav-tab text-left bg-secondary-fixed text-on-secondary-fixed font-bold rounded-lg px-4 py-3 active:scale-95 duration-200 transition-all hover:bg-surface-container-high" onclick="switchSection('refund-rules', this)">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Refund Rules</span>
+</div>
+</button>
+<button class="nav-tab text-left text-on-surface-variant px-4 py-3 active:scale-95 duration-200 transition-all hover:bg-surface-container-high rounded-lg" onclick="switchSection('cancellation-charges', this)">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined">event_busy</span>
+<span class="font-label-md text-label-md">Cancellation Charges</span>
+</div>
+</button>
+<button class="nav-tab text-left text-on-surface-variant px-4 py-3 active:scale-95 duration-200 transition-all hover:bg-surface-container-high rounded-lg" onclick="switchSection('tdr-receipt', this)">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">Ticket Deposit Receipt (TDR)</span>
+</div>
+</button>
+</nav>
+<div class="mt-xl p-md bg-surface-container-low rounded-xl border border-border-low-contrast">
+<h4 class="font-label-md text-label-md text-on-surface mb-xs">Need immediate help?</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Our support team is available 24/7 for emergency booking assistance.</p>
+<button class="w-full py-base bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-secondary transition-colors">Contact Support</button>
+</div>
+</aside>
+<!-- Content Canvas -->
+<div class="flex-1 bg-surface-container-lowest rounded-xl border border-border-low-contrast p-lg shadow-sm">
+<!-- Section: Refund Rules -->
+<div class="policy-section section-active" id="refund-rules">
+<div class="flex items-center gap-md mb-lg">
+<div class="p-base bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Refund Rules</h2>
+</div>
+<div class="space-y-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="p-md rounded-lg border border-border-low-contrast bg-surface-subtle">
+<h3 class="font-label-md text-label-md text-primary mb-xs">Timeline</h3>
+<p class="font-body-md text-body-md text-on-surface">Refunds are typically processed within 5-7 business days back to the original payment source.</p>
+</div>
+<div class="p-md rounded-lg border border-border-low-contrast bg-surface-subtle">
+<h3 class="font-label-md text-label-md text-primary mb-xs">Partial Refunds</h3>
+<p class="font-body-md text-body-md text-on-surface">Allowed for group bookings where only specific passengers need to cancel their journey.</p>
+</div>
+</div>
+<article class="prose prose-slate max-w-none text-on-surface-variant">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-md">General Terms</h4>
+<p class="mb-md font-body-md text-body-md">RailGuide facilitates the refund process as per the Railway Authority guidelines. No refund shall be granted on the cash payment made at the counter. All online bookings are refunded digitally.</p>
+<ul class="list-disc pl-md space-y-sm font-body-md text-body-md">
+<li>The refund of the fare shall be made only after deducting the cancellation charge.</li>
+<li>In case of train cancellation by the authorities, a full refund is granted automatically without any deduction.</li>
+<li>Waitlisted tickets that remain waitlisted after chart preparation are eligible for automatic refunds.</li>
+</ul>
+</article>
+<div class="relative rounded-xl overflow-hidden h-64 mt-xl">
+<img alt="Railway scenery" class="w-full h-full object-cover" data-alt="A serene landscape featuring a modern high-speed train cutting through a misty mountain range at dawn. The color palette is dominated by cool blues, soft purples, and crisp whites, evoking a sense of reliability and calm precision. The composition is wide and cinematic, reflecting the premium and smooth nature of the travel experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeqfDrw6Gv4YmLvKAjQG2FLgg9MU2HE7BDaECJ-OIQVu5Rp0Y9SEUgABVRU1rcARRmQUk77XpxeICJLGLPSA4g1CrcUoXWiSBAJVkQ0YyNvEpi5Ajrcl2t5Pm7jfY6iumex50q2doMn2XwFAXT8xZlsssinhFNWREEwXOp_DKEWO8GM4wbz2GlcA19c6TVKndGmIMzFLwJ9Osw9wxigknYrfwc4zRSBD0jv8NATe6aiDhfFQ7OipjU08xhvIZKC5qGGOT08hoUTjs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-lg">
+<p class="text-white font-headline-md text-headline-md">Your Journey, Guaranteed.</p>
+<p class="text-white/80 font-body-sm text-body-sm">Transparency in every transaction.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Cancellation Charges -->
+<div class="policy-section section-hidden" id="cancellation-charges">
+<div class="flex items-center gap-md mb-lg">
+<div class="p-base bg-error-container rounded-lg text-on-error-container">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Cancellation Charges</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">Charges are calculated based on the time of cancellation relative to the scheduled departure.</p>
+<div class="overflow-x-auto rounded-lg border border-border-low-contrast">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant">
+<th class="p-md font-label-md text-label-md">Time Window</th>
+<th class="p-md font-label-md text-label-md">AC Classes</th>
+<th class="p-md font-label-md text-label-md">Sleeper Class</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-low-contrast">
+<tr>
+<td class="p-md font-body-md">48+ Hours Before</td>
+<td class="p-md font-body-md">$4.00 Flat Fee</td>
+<td class="p-md font-body-md">$1.50 Flat Fee</td>
+</tr>
+<tr>
+<td class="p-md font-body-md">12-48 Hours Before</td>
+<td class="p-md font-body-md">25% of Fare</td>
+<td class="p-md font-body-md">25% of Fare</td>
+</tr>
+<tr>
+<td class="p-md font-body-md">4-12 Hours Before</td>
+<td class="p-md font-body-md">50% of Fare</td>
+<td class="p-md font-body-md">50% of Fare</td>
+</tr>
+<tr class="bg-surface-container-low">
+<td class="p-md font-body-md text-error font-bold">Less than 4 Hours</td>
+<td class="p-md font-body-md text-error font-bold">No Refund</td>
+<td class="p-md font-body-md text-error font-bold">No Refund</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-lg p-md bg-warning/10 border border-warning/20 rounded-lg flex gap-md">
+<span class="material-symbols-outlined text-warning">warning</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong>Note:</strong> For Tatkal (Last Minute) tickets, no refund is granted on cancellation of confirmed tickets. 
+                        </p>
+</div>
+</div>
+<!-- Section: TDR Receipt -->
+<div class="policy-section section-hidden" id="tdr-receipt">
+<div class="flex items-center gap-md mb-lg">
+<div class="p-base bg-secondary-fixed rounded-lg text-on-secondary-fixed">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Ticket Deposit Receipt (TDR)</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl">TDR is filed in cases where the passenger was unable to travel for reasons like train delays, missed connections, or natural calamities.</p>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Bento Item 1 -->
+<div class="lg:col-span-2 p-lg bg-surface-container rounded-xl border border-border-low-contrast">
+<h3 class="font-headline-md text-headline-md mb-md text-primary">How to file TDR?</h3>
+<ol class="space-y-md">
+<li class="flex gap-md items-start">
+<span class="w-6 h-6 flex items-center justify-center bg-primary text-on-primary rounded-full text-xs font-bold shrink-0 mt-1">1</span>
+<p class="font-body-md text-body-md text-on-surface">Log in to your RailGuide account and navigate to 'My Bookings'.</p>
+</li>
+<li class="flex gap-md items-start">
+<span class="w-6 h-6 flex items-center justify-center bg-primary text-on-primary rounded-full text-xs font-bold shrink-0 mt-1">2</span>
+<p class="font-body-md text-body-md text-on-surface">Select the specific transaction and click 'File TDR'.</p>
+</li>
+<li class="flex gap-md items-start">
+<span class="w-6 h-6 flex items-center justify-center bg-primary text-on-primary rounded-full text-xs font-bold shrink-0 mt-1">3</span>
+<p class="font-body-md text-body-md text-on-surface">Select the reason for travel failure from the dropdown list and submit.</p>
+</li>
+</ol>
+</div>
+<!-- Bento Item 2 -->
+<div class="p-lg bg-primary-container text-on-primary-container rounded-xl flex flex-col justify-between">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">verified</span>
+<div>
+<h3 class="font-headline-md text-headline-md mb-xs">Verification</h3>
+<p class="font-body-sm text-body-sm opacity-90">TDR claims are verified against ground reports within 30-45 days.</p>
+</div>
+</div>
+</div>
+<div class="mt-xl flex flex-col items-center py-xl border-t border-border-low-contrast">
+<p class="font-label-md text-label-md text-on-surface-variant mb-md">Already filed a TDR?</p>
+<button class="px-xl py-base border-2 border-primary text-primary rounded-lg font-bold hover:bg-primary-fixed transition-all active:scale-95">Check TDR Status</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-border-low-contrast dark:border-outline-variant w-full py-xl mt-2xl">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-[1200px] mx-auto gap-md">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">RailGuide</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">© 2024 RailGuide. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-lg">
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Support</a>
+<a class="font-body-sm text-body-sm text-primary dark:text-inverse-primary underline" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+<script>
+        function switchSection(sectionId, element) {
+            // Hide all sections
+            document.querySelectorAll('.policy-section').forEach(section => {
+                section.classList.remove('section-active');
+                section.classList.add('section-hidden');
+            });
+
+            // Show target section
+            const activeSection = document.getElementById(sectionId);
+            activeSection.classList.remove('section-hidden');
+            activeSection.classList.add('section-active');
+
+            // Update Nav State
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('bg-secondary-fixed', 'text-on-secondary-fixed', 'font-bold');
+                tab.classList.add('text-on-surface-variant');
+            });
+
+            element.classList.add('bg-secondary-fixed', 'text-on-secondary-fixed', 'font-bold');
+            element.classList.remove('text-on-surface-variant');
+
+            // Smooth scroll to top of content on mobile
+            if (window.innerWidth < 768) {
+                window.scrollTo({
+                    top: document.querySelector('.flex-1').offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        }
+    </script>
+</body></html>

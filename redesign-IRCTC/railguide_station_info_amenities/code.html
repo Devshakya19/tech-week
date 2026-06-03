@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #e2e8f0;
+      border-radius: 10px;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "success": "#10B981",
+            "on-background": "#111c2d",
+            "surface-container-high": "#dee8ff",
+            "primary-fixed-dim": "#c0c1ff",
+            "secondary": "#4e45d5",
+            "surface-bright": "#f9f9ff",
+            "outline-variant": "#c7c4d7",
+            "on-secondary-container": "#fffbff",
+            "on-primary": "#ffffff",
+            "background": "#f9f9ff",
+            "surface-container": "#e7eeff",
+            "secondary-container": "#6860ef",
+            "on-secondary-fixed": "#100069",
+            "on-tertiary-fixed-variant": "#46464f",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed-dim": "#c7c5d1",
+            "secondary-fixed": "#e3dfff",
+            "inverse-surface": "#263143",
+            "on-surface": "#111c2d",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#fffbff",
+            "tertiary-fixed": "#e3e1ed",
+            "primary": "#4648d4",
+            "outline": "#767586",
+            "surface-subtle": "#F8FAFC",
+            "primary-container": "#6063ee",
+            "tertiary": "#5b5b65",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#464554",
+            "surface-container-low": "#f0f3ff",
+            "secondary-fixed-dim": "#c3c0ff",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "info": "#3B82F6",
+            "surface-container-highest": "#d8e3fb",
+            "surface-tint": "#494bd6",
+            "on-secondary-fixed-variant": "#372abf",
+            "surface-variant": "#d8e3fb",
+            "inverse-primary": "#c0c1ff",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#e1e0ff",
+            "on-error": "#ffffff",
+            "surface": "#f9f9ff",
+            "on-primary-fixed": "#07006c",
+            "on-primary-container": "#fffbff",
+            "tertiary-container": "#74747e",
+            "surface-dim": "#cfdaf2",
+            "error": "#EF4444",
+            "error-container": "#ffdad6",
+            "warning": "#F59E0B",
+            "border-low-contrast": "#E2E8F0",
+            "on-tertiary-fixed": "#1a1b23",
+            "inverse-on-surface": "#ecf1ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "2xl": "48px",
+            "gutter": "24px",
+            "xl": "32px",
+            "sm": "8px",
+            "md": "16px",
+            "margin-mobile": "16px",
+            "base": "8px",
+            "lg": "24px",
+            "xs": "4px",
+            "margin-desktop": "64px"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Manrope"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-xl": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+            "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden lg:flex flex-col h-full w-64 bg-surface border-r border-low-contrast py-lg docked left-0">
+<div class="px-md mb-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">RailGuide</h1>
+<p class="text-on-surface-variant font-body-sm text-body-sm opacity-70">Premium Travel</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low px-4 py-3 mx-2 rounded-lg flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-body-md text-body-md">Home</span>
+</a>
+<a class="bg-primary-container text-on-primary-container font-semibold rounded-lg mx-2 px-4 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">train</span>
+<span class="font-body-md text-body-md">My Trips</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low px-4 py-3 mx-2 rounded-lg flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-body-md text-body-md">Loyalty Program</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low px-4 py-3 mx-2 rounded-lg flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Help Center</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low px-4 py-3 mx-2 rounded-lg flex items-center gap-3 transition-colors mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-y-auto custom-scrollbar relative">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 bg-surface border-b border-low-contrast sticky top-0 z-40 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="lg:hidden">
+<span class="material-symbols-outlined text-primary text-headline-md">menu</span>
+</div>
+<div class="font-headline-md text-headline-md font-bold text-primary">RailGuide</div>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">Find Trains</a>
+<a class="text-primary font-bold border-b-2 border-primary font-body-md text-body-md" href="#">Stations</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">Promotions</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full cursor-pointer transition-colors">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full cursor-pointer transition-colors">account_circle</span>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="px-margin-mobile md:px-margin-desktop py-8 flex flex-col gap-8">
+<!-- Search & Station Hero -->
+<section class="flex flex-col gap-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Station Dashboard</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Real-time information and passenger amenities.</p>
+</div>
+<div class="relative w-full md:w-96 group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-lowest border border-low-contrast rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all font-body-md text-body-md shadow-sm" placeholder="Search station (e.g. London Kings Cross)" type="text"/>
+</div>
+</div>
+<!-- Hero Station Card -->
+<div class="relative w-full h-[240px] rounded-2xl overflow-hidden shadow-md">
+<img alt="London St Pancras Station" class="w-full h-full object-cover" data-alt="A cinematic, wide-angle interior view of the magnificent St Pancras International train station in London. The architecture features soaring Victorian glass and iron vaulted ceilings with soft, morning sunlight filtering through. The palette is dominated by professional greys, warm brick tones, and a clean modern aesthetic. The atmosphere is bustling yet orderly, with commuters moving through the vast, well-lit space. High-end, Corporate Modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3ExYOyd_QTeyxGhlGeGeYZfmSQP1cH4LOsu1_tk2IkxG1hPVwn3Zw4RjHr8NmU7VDICHEyjZCeP1-5uslSNKhFIfcxqmbQd-pgEaN603LqbgzcLNfzEzuEshU11vw_PPRaKU-RhzmjI14WagilhLBMSAMQZ1gOHqkEW2jNmpQ01sRF-hovQ4fiXBFsu8WjXrgrk1f12h_Ka19DZeVYjT8kKMd69ic8hWaZdlBNWAcANW32Ihwwetwg9ca1oIvplHDBWggEjcmTao"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+<div class="flex items-center gap-2 text-white/80 mb-2">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="font-label-md text-label-md">London, United Kingdom</span>
+</div>
+<h3 class="text-white font-headline-xl text-headline-xl">St Pancras International</h3>
+<div class="flex gap-4 mt-4">
+<span class="bg-success/20 border border-success/30 backdrop-blur-md text-success px-4 py-1 rounded-full font-label-md text-label-md flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-success animate-pulse"></span>
+                Fully Operational
+              </span>
+<span class="bg-white/10 backdrop-blur-md text-white px-4 py-1 rounded-full font-label-md text-label-md">
+                15 Platforms
+              </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 pb-24 md:pb-8">
+<!-- Live Board (Departure/Arrival) -->
+<section class="md:col-span-8 bg-surface-container-lowest border border-low-contrast rounded-2xl p-6 shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">schedule</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Live Service Board</h4>
+</div>
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-1.5 rounded-md font-label-md text-label-md bg-white shadow-sm text-primary">Departures</button>
+<button class="px-4 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">Arrivals</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-on-surface-variant border-b border-low-contrast">
+<th class="pb-3 font-label-md text-label-md">Time</th>
+<th class="pb-3 font-label-md text-label-md">Destination</th>
+<th class="pb-3 font-label-md text-label-md">Platform</th>
+<th class="pb-3 font-label-md text-label-md">Status</th>
+<th class="pb-3 font-label-md text-label-md text-right">Train</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-low-contrast">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 font-body-md text-body-md font-semibold">14:15</td>
+<td class="py-4">
+<p class="font-body-md text-body-md font-semibold">Paris Gare du Nord</p>
+<p class="text-xs text-on-surface-variant">via Ashford Int'l</p>
+</td>
+<td class="py-4 font-body-md text-body-md">5</td>
+<td class="py-4">
+<span class="bg-success/10 text-success px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">On Time</span>
+</td>
+<td class="py-4 text-right">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-2 py-0.5 rounded">ES 9028</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 font-body-md text-body-md font-semibold">14:32</td>
+<td class="py-4">
+<p class="font-body-md text-body-md font-semibold">Amsterdam Central</p>
+<p class="text-xs text-on-surface-variant">via Brussels</p>
+</td>
+<td class="py-4 font-body-md text-body-md">10</td>
+<td class="py-4">
+<span class="bg-warning/10 text-warning px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Delayed 5m</span>
+</td>
+<td class="py-4 text-right">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-2 py-0.5 rounded">ES 9134</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 font-body-md text-body-md font-semibold">14:55</td>
+<td class="py-4">
+<p class="font-body-md text-body-md font-semibold">Brussels Midi</p>
+<p class="text-xs text-on-surface-variant">Direct</p>
+</td>
+<td class="py-4 font-body-md text-body-md">7</td>
+<td class="py-4">
+<span class="bg-success/10 text-success px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">On Time</span>
+</td>
+<td class="py-4 text-right">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-2 py-0.5 rounded">ES 9042</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 font-body-md text-body-md font-semibold">15:10</td>
+<td class="py-4">
+<p class="font-body-md text-body-md font-semibold">Lille Europe</p>
+<p class="text-xs text-on-surface-variant">via Calais</p>
+</td>
+<td class="py-4 font-body-md text-body-md">--</td>
+<td class="py-4">
+<span class="bg-error/10 text-error px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Cancelled</span>
+</td>
+<td class="py-4 text-right">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-2 py-0.5 rounded">ES 9012</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<button class="mt-6 w-full text-center py-2 text-primary font-label-md text-label-md hover:bg-surface-container-low rounded-lg transition-colors">View All Services</button>
+</section>
+<!-- Right Column: Amenities & Map -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<!-- Amenities Card -->
+<section class="bg-surface-container-lowest border border-low-contrast rounded-2xl p-6 shadow-sm">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-6">Station Amenities</h4>
+<div class="grid grid-cols-2 gap-4">
+<!-- Amenity Item -->
+<div class="flex flex-col p-4 bg-surface-container-low rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-default">
+<span class="material-symbols-outlined text-primary mb-2">weekend</span>
+<span class="font-label-md text-label-md text-on-surface">VIP Lounge</span>
+<span class="text-[10px] text-success font-bold uppercase mt-1">Available</span>
+</div>
+<div class="flex flex-col p-4 bg-surface-container-low rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-default">
+<span class="material-symbols-outlined text-primary mb-2">wifi</span>
+<span class="font-label-md text-label-md text-on-surface">Free WiFi</span>
+<span class="text-[10px] text-success font-bold uppercase mt-1">High Speed</span>
+</div>
+<div class="flex flex-col p-4 bg-surface-container-low rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-default opacity-60">
+<span class="material-symbols-outlined text-on-surface-variant mb-2">local_parking</span>
+<span class="font-label-md text-label-md text-on-surface">Parking</span>
+<span class="text-[10px] text-error font-bold uppercase mt-1">Full</span>
+</div>
+<div class="flex flex-col p-4 bg-surface-container-low rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-default">
+<span class="material-symbols-outlined text-primary mb-2">lock</span>
+<span class="font-label-md text-label-md text-on-surface">Cloak Room</span>
+<span class="text-[10px] text-on-surface-variant font-bold uppercase mt-1">24/7 Access</span>
+</div>
+<div class="flex flex-col p-4 bg-surface-container-low rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-default">
+<span class="material-symbols-outlined text-primary mb-2">restaurant</span>
+<span class="font-label-md text-label-md text-on-surface">Food Court</span>
+<span class="text-[10px] text-on-surface-variant font-bold uppercase mt-1">12 Outlets</span>
+</div>
+<div class="flex flex-col p-4 bg-surface-container-low rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-default">
+<span class="material-symbols-outlined text-primary mb-2">atm</span>
+<span class="font-label-md text-label-md text-on-surface">Bank/ATM</span>
+<span class="text-[10px] text-on-surface-variant font-bold uppercase mt-1">Level 0</span>
+</div>
+</div>
+</section>
+<!-- Interactive Map Preview -->
+<section class="bg-surface-container-lowest border border-low-contrast rounded-2xl p-6 shadow-sm overflow-hidden group">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-headline-md text-headline-md text-on-surface">Station Layout</h4>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1">
+                Full Map
+                <span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+<div class="relative w-full aspect-square bg-surface-container-low rounded-xl overflow-hidden border border-low-contrast">
+<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A clean, minimalist 3D isometric architectural floor plan of a modern railway station terminal. The layout shows clearly marked platforms, concourse areas, retail sections, and restrooms. The style is ultra-modern with a blueprint-inspired aesthetic using soft blues, purples, and high-contrast labels. Professional design for a high-utility travel application." data-location="London" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNweqwBi8PhtLupdpNDYjLiMMswIXzN5ECepqtmoh44go_FS0EYLXeCGukx6zQKZT3SVt6BqkdEJOL1R-tcF6icQ3NIO7og7QfBXtOnhYK0EBnoTne5ECrkF_TZ4coPosoUZgbgksTBSysPjds_eeHDgJPqTSqfSd8dhvdAtpGN2hbDqns5hum86YBupOHZd3k8TDhoJWaOEPS6Jogu9wF0hkboWCiC4jBKWK35awT0ZHlZbKPyDvOzvDTPgGGtqjzP45OB7grVhs"/>
+<!-- Animated Hotspots -->
+<div class="absolute top-1/3 left-1/4 w-4 h-4 bg-primary rounded-full border-2 border-white shadow-lg animate-bounce"></div>
+<div class="absolute bottom-1/4 right-1/3 w-3 h-3 bg-success rounded-full border-2 border-white shadow-md"></div>
+<div class="absolute inset-0 bg-primary/5 pointer-events-none"></div>
+<div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm p-2 rounded-lg text-[10px] font-bold border border-low-contrast">
+                YOU ARE HERE
+              </div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface md:hidden shadow-lg border-t border-low-contrast rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">train</span>
+<span class="font-label-sm text-label-sm">Stations</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">stars</span>
+<span class="font-label-sm text-label-sm">Rewards</span>
+</a>
+</nav>
+</main>
+<script>
+    // Micro-interaction: Update status pulse based on real-time
+    const pulseDot = document.querySelector('.animate-pulse');
+    setInterval(() => {
+      if (pulseDot) {
+        pulseDot.classList.toggle('bg-success');
+        pulseDot.classList.toggle('bg-primary-fixed');
+      }
+    }, 2000);
+
+    // Filter functionality simulation
+    const searchInput = document.querySelector('input[type="text"]');
+    searchInput.addEventListener('input', (e) => {
+      console.log('Searching for:', e.target.value);
+      // In a real app, this would filter results or fetch new data
+    });
+  </script>
+</body></html>

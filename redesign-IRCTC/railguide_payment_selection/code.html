@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payment Selection - RailGuide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "success": "#10B981",
+                        "on-background": "#111c2d",
+                        "surface-container-high": "#dee8ff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "secondary": "#4e45d5",
+                        "surface-bright": "#f9f9ff",
+                        "outline-variant": "#c7c4d7",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "background": "#f9f9ff",
+                        "surface-container": "#e7eeff",
+                        "secondary-container": "#6860ef",
+                        "on-secondary-fixed": "#100069",
+                        "on-tertiary-fixed-variant": "#46464f",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#c7c5d1",
+                        "secondary-fixed": "#e3dfff",
+                        "inverse-surface": "#263143",
+                        "on-surface": "#111c2d",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#fffbff",
+                        "tertiary-fixed": "#e3e1ed",
+                        "primary": "#4648d4",
+                        "outline": "#767586",
+                        "surface-subtle": "#F8FAFC",
+                        "primary-container": "#6063ee",
+                        "tertiary": "#5b5b65",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#464554",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "info": "#3B82F6",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-tint": "#494bd6",
+                        "on-secondary-fixed-variant": "#372abf",
+                        "surface-variant": "#d8e3fb",
+                        "inverse-primary": "#c0c1ff",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#e1e0ff",
+                        "on-error": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "on-primary-fixed": "#07006c",
+                        "on-primary-container": "#fffbff",
+                        "tertiary-container": "#74747e",
+                        "surface-dim": "#cfdaf2",
+                        "error": "#EF4444",
+                        "error-container": "#ffdad6",
+                        "warning": "#F59E0B",
+                        "border-low-contrast": "#E2E8F0",
+                        "on-tertiary-fixed": "#1a1b23",
+                        "inverse-on-surface": "#ecf1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "2xl": "48px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Manrope"],
+                        "headline-xl": ["Manrope"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .payment-card-selected {
+            border-color: #4648d4 !important;
+            background-color: #f0f3ff !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24 md:pb-0">
+<!-- Top Navigation Anchor (As sub-page, Shell is present but FAB suppressed) -->
+<nav class="bg-surface border-b border-low-contrast shadow-sm sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform text-on-surface-variant">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary">RailGuide</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex gap-lg">
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-1 rounded-lg font-label-md text-label-md" href="#">Search</a>
+<a class="text-primary font-bold border-b-2 border-primary px-3 py-1 font-label-md text-label-md" href="#">Bookings</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-1 rounded-lg font-label-md text-label-md" href="#">Rewards</a>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</div>
+</div>
+</nav>
+<main class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-xl">
+<header class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Payment Options</h1>
+<p class="text-on-surface-variant font-body-md text-body-md mt-xs">Choose your preferred payment method to complete the booking.</p>
+</div>
+<div class="bg-success/10 text-success border border-success/20 px-4 py-2 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-md text-label-md">Secure 256-bit SSL Encrypted</span>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Payment Methods Column -->
+<section class="lg:col-span-8 space-y-md">
+<!-- UPI Section -->
+<div class="bg-surface-container-lowest border border-border-low-contrast rounded-xl p-md shadow-sm transition-all">
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">qr_code_2</span>
+</div>
+<h2 class="font-headline-md text-headline-md">UPI (Google Pay, PhonePe, BHIM)</h2>
+</div>
+<input checked="" class="w-5 h-5 text-primary focus:ring-primary border-outline" name="payment_method" type="radio"/>
+</div>
+<div class="bg-surface-container-low rounded-lg p-lg grid md:grid-cols-2 gap-xl">
+<div class="flex flex-col justify-center items-center md:items-start text-center md:text-left">
+<p class="font-label-md text-label-md text-on-surface mb-sm">Scan QR Code to pay</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Open any UPI app on your phone and scan this code to complete the transaction instantly.</p>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md text-label-md hover:bg-secondary transition-all active:scale-95">Verify &amp; Pay ₹4,250</button>
+</div>
+<div class="flex justify-center">
+<div class="bg-white p-4 rounded-xl border border-outline-variant shadow-sm w-48 h-48 flex items-center justify-center relative overflow-hidden">
+<img alt="QR Code" class="w-full h-full object-contain" data-alt="A clean, minimalist QR code displayed on a high-resolution smartphone screen interface. The background is a soft, studio-lit white with subtle purple accents echoing the corporate railway branding. Professional, sharp focus, high-key lighting, symbolizing ease of digital transactions and secure mobile payment processing in a modern travel context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFh0daVBv3arlv1Ut_jXY8uIwg9_6oCtk7026hHf8UXjoCcUGi3hfmZKrhv61tJIueEHNxLKhdh-kUD2QIth8XShRe5WbpqspjKJq_orOPwtKsoVPRsh8uaUhKrmei868XXhiKDsAqZyrD6tIpXUNU6m7YgND6JJ9S-Cf5qlPnT8Cr4kK_ED5p-0vhV-m8UIsHdDsfjYr-TTuwtcU2rRMjP7mOpSkWHSREjucP_brJaKnY9VAK6fnHLZVaZR7rfbWMm6wo5WTI9hQ"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Credit/Debit Card Section -->
+<div class="bg-surface-container-lowest border border-border-low-contrast rounded-xl p-md shadow-sm">
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<h2 class="font-headline-md text-headline-md">Credit / Debit Cards</h2>
+</div>
+<input class="w-5 h-5 text-primary focus:ring-primary border-outline" name="payment_method" type="radio"/>
+</div>
+<div class="grid md:grid-cols-2 gap-md mt-md">
+<div class="space-y-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface">Card Number</label>
+<input class="border border-border-low-contrast rounded-lg px-md py-sm focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none" placeholder="XXXX XXXX XXXX XXXX" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface">Expiry Date</label>
+<input class="border border-border-low-contrast rounded-lg px-md py-sm focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none" placeholder="MM / YY" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface">CVV</label>
+<input class="border border-border-low-contrast rounded-lg px-md py-sm focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none" placeholder="***" type="password"/>
+</div>
+</div>
+</div>
+<div class="hidden md:flex items-center justify-center">
+<div class="w-full h-40 rounded-xl bg-gradient-to-br from-primary to-secondary p-md text-white flex flex-col justify-between shadow-lg relative overflow-hidden">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-4xl opacity-50">contactless</span>
+<div class="font-bold tracking-widest italic opacity-80">VISA</div>
+</div>
+<div>
+<div class="text-label-md opacity-70 mb-1">Card Holder</div>
+<div class="font-headline-md tracking-wider">MARCUS R. REED</div>
+</div>
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Net Banking / Wallets Grid (Bento) -->
+<div class="grid md:grid-cols-2 gap-md">
+<!-- Net Banking -->
+<div class="bg-surface-container-lowest border border-border-low-contrast rounded-xl p-md shadow-sm hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+<span class="font-label-md text-label-md">Net Banking</span>
+</div>
+<input class="w-4 h-4 text-primary" name="payment_method" type="radio"/>
+</div>
+<p class="text-body-sm text-on-surface-variant">Pay via major banks including HDFC, ICICI, SBI.</p>
+</div>
+<!-- Wallets -->
+<div class="bg-surface-container-lowest border border-border-low-contrast rounded-xl p-md shadow-sm hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Digital Wallets</span>
+</div>
+<input class="w-4 h-4 text-primary" name="payment_method" type="radio"/>
+</div>
+<p class="text-body-sm text-on-surface-variant">Amazon Pay, Mobikwik, and more.</p>
+</div>
+</div>
+</section>
+<!-- Sidebar Summary -->
+<aside class="lg:col-span-4 space-y-md">
+<div class="bg-surface-container-lowest border border-border-low-contrast rounded-xl p-lg shadow-md sticky top-24">
+<h3 class="font-headline-md text-headline-md mb-md">Booking Summary</h3>
+<div class="space-y-md pb-md border-b border-border-low-contrast">
+<div class="flex gap-md">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">train</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">London Express #204</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sep 24 • Premium Class</p>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="text-center">
+<p class="font-headline-md text-headline-md">08:45</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-tighter">LND (Eus)</p>
+</div>
+<div class="flex-1 flex flex-col items-center px-4">
+<div class="w-full h-px bg-outline-variant relative">
+<div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 border border-outline-variant bg-surface rounded-full"></div>
+</div>
+<span class="text-[10px] text-on-surface-variant mt-1">2h 15m</span>
+</div>
+<div class="text-center">
+<p class="font-headline-md text-headline-md">11:00</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-tighter">MAN (Pic)</p>
+</div>
+</div>
+</div>
+<div class="py-md space-y-sm">
+<div class="flex justify-between text-body-md text-on-surface-variant">
+<span>Base Fare (1 Adult)</span>
+<span>₹3,800.00</span>
+</div>
+<div class="flex justify-between text-body-md text-on-surface-variant">
+<span>Service Fee</span>
+<span>₹250.00</span>
+</div>
+<div class="flex justify-between text-body-md text-on-surface-variant">
+<span>Taxes (GST)</span>
+<span>₹200.00</span>
+</div>
+<div class="pt-sm flex justify-between items-end border-t border-dashed border-outline-variant mt-sm">
+<div>
+<p class="font-label-md text-label-md text-on-surface">Total Amount</p>
+<p class="text-[10px] text-success font-bold uppercase tracking-widest">Inclusive of all taxes</p>
+</div>
+<p class="font-headline-lg text-headline-lg text-primary">₹4,250.00</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-md rounded-lg shadow-md hover:bg-secondary hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 mt-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lock</span>
+                        Confirm &amp; Secure Pay
+                    </button>
+<div class="mt-xl p-md bg-surface-container-low rounded-lg border border-outline-variant flex gap-sm items-start">
+<span class="material-symbols-outlined text-warning text-sm">info</span>
+<p class="text-[11px] leading-relaxed text-on-surface-variant">By clicking "Confirm &amp; Pay", you agree to RailGuide's Terms of Service and Privacy Policy. Your seat is held for 10:00 minutes.</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile only) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface border-t border-low-contrast shadow-lg">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-all">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-all">
+<span class="material-symbols-outlined">stars</span>
+<span class="font-label-sm text-label-sm">Rewards</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-all">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Account</span>
+</div>
+</div>
+<script>
+        // Micro-interactions for payment method selection
+        document.querySelectorAll('input[name="payment_method"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                // Clear all selection styles
+                document.querySelectorAll('section > div').forEach(div => {
+                    div.classList.remove('payment-card-selected');
+                });
+                // Add selection style to parent container
+                if (e.target.checked) {
+                    e.target.closest('.bg-surface-container-lowest').classList.add('payment-card-selected');
+                }
+            });
+        });
+    </script>
+</body></html>

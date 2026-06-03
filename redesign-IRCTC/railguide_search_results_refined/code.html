@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RailGuide | Search Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#fffbff",
+                    "error-container": "#ffdad6",
+                    "background": "#f9f9ff",
+                    "tertiary-fixed-dim": "#c7c5d1",
+                    "primary-container": "#6063ee",
+                    "info": "#3B82F6",
+                    "secondary-fixed": "#e3dfff",
+                    "surface-variant": "#d8e3fb",
+                    "on-primary-container": "#fffbff",
+                    "tertiary-fixed": "#e3e1ed",
+                    "surface-tint": "#494bd6",
+                    "secondary": "#4e45d5",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#263143",
+                    "on-tertiary-fixed-variant": "#46464f",
+                    "on-primary-fixed": "#07006c",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#100069",
+                    "inverse-on-surface": "#ecf1ff",
+                    "on-error-container": "#93000a",
+                    "surface-subtle": "#F8FAFC",
+                    "on-tertiary-container": "#fffbff",
+                    "success": "#10B981",
+                    "surface-bright": "#f9f9ff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#d8e3fb",
+                    "surface": "#f9f9ff",
+                    "secondary-container": "#6860ef",
+                    "primary": "#4648d4",
+                    "surface-container": "#e7eeff",
+                    "surface-container-low": "#f0f3ff",
+                    "on-tertiary-fixed": "#1a1b23",
+                    "surface-container-high": "#dee8ff",
+                    "outline": "#767586",
+                    "primary-fixed": "#e1e0ff",
+                    "tertiary-container": "#74747e",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "on-secondary-fixed-variant": "#372abf",
+                    "surface-dim": "#cfdaf2",
+                    "error": "#EF4444",
+                    "on-secondary": "#ffffff",
+                    "border-low-contrast": "#E2E8F0",
+                    "secondary-fixed-dim": "#c3c0ff",
+                    "on-surface-variant": "#464554",
+                    "on-surface": "#111c2d",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "outline-variant": "#c7c4d7",
+                    "on-background": "#111c2d",
+                    "tertiary": "#5b5b65",
+                    "inverse-primary": "#c0c1ff",
+                    "warning": "#F59E0B"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "xl": "32px",
+                    "2xl": "48px",
+                    "md": "16px",
+                    "base": "8px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Manrope"],
+                    "headline-xl": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: #E2E8F0; border-radius: 10px; }
+      .dashed-divider { background-image: linear-gradient(to bottom, #E2E8F0 60%, rgba(255,255,255,0) 0%); background-position: right; background-size: 1px 12px; background-repeat: repeat-y; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed-dim">
+<!-- Top Navigation Bar -->
+<nav class="bg-surface docked full-width top-0 border-b border-low-contrast shadow-sm sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-20 max-w-7xl mx-auto">
+<div class="text-headline-md font-headline-md font-bold text-primary">RailGuide</div>
+<div class="hidden md:flex items-center gap-xl">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Booking History</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">PNR Status</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary text-headline-md p-2 hover:bg-surface-container rounded-full transition-all">person</button>
+</div>
+</div>
+</nav>
+<!-- Search Header (Summary) -->
+<header class="bg-primary text-on-primary py-md shadow-sm">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop flex flex-wrap items-center justify-between gap-md">
+<div class="flex items-center gap-md">
+<div class="bg-on-primary/10 p-sm rounded-lg flex items-center gap-xs">
+<span class="font-headline-md text-headline-md">New Delhi</span>
+<span class="material-symbols-outlined">trending_flat</span>
+<span class="font-headline-md text-headline-md">Mumbai Central</span>
+</div>
+<div class="h-8 w-px bg-on-primary/20"></div>
+<div class="text-label-md">24 Oct, Thu | General</div>
+</div>
+<button class="bg-surface text-primary px-lg py-sm rounded-lg font-label-md hover:bg-surface-bright transition-all active:scale-95 shadow-sm">
+                Modify Search
+            </button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-xl">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg items-start">
+<!-- Filters Sidebar -->
+<aside class="md:col-span-3 space-y-lg">
+<div class="bg-surface-container-lowest border border-low-contrast rounded-xl p-lg sticky top-24 shadow-sm">
+<div class="flex items-center justify-between mb-lg">
+<h2 class="font-headline-md text-headline-md">Filters</h2>
+<button class="text-primary text-label-sm font-bold hover:underline">Clear All</button>
+</div>
+<!-- Group: Journey Details -->
+<div class="space-y-xl">
+<!-- Filter Section: Departure Time -->
+<div>
+<h3 class="font-label-md text-on-surface mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+Departure Time
+</h3>
+<div class="grid grid-cols-2 gap-sm">
+<button class="flex flex-col items-center p-sm border border-low-contrast rounded-lg hover:border-primary transition-all group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary mb-xs">wb_twilight</span>
+<span class="text-label-sm">Early Morning</span>
+<span class="text-[10px] text-outline">00:00 - 06:00</span>
+</button>
+<button class="flex flex-col items-center p-sm border-2 border-primary bg-primary-fixed/30 rounded-lg transition-all shadow-sm">
+<span class="material-symbols-outlined text-primary mb-xs">light_mode</span>
+<span class="text-label-sm font-bold">Morning</span>
+<span class="text-[10px] text-primary">06:00 - 12:00</span>
+</button>
+<button class="flex flex-col items-center p-sm border border-low-contrast rounded-lg hover:border-primary transition-all group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary mb-xs">wb_sunny</span>
+<span class="text-label-sm">Afternoon</span>
+<span class="text-[10px] text-outline">12:00 - 18:00</span>
+</button>
+<button class="flex flex-col items-center p-sm border border-low-contrast rounded-lg hover:border-primary transition-all group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary mb-xs">bedtime</span>
+<span class="text-label-sm">Night</span>
+<span class="text-[10px] text-outline">18:00 - 00:00</span>
+</button>
+</div>
+</div>
+<!-- Filter Section: Train Types -->
+<div>
+<h3 class="font-label-md text-on-surface mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">train</span>
+Train Category
+</h3>
+<div class="space-y-sm">
+<label class="flex items-center gap-sm cursor-pointer group p-sm hover:bg-surface-container-low rounded-lg transition-colors">
+<input checked="" class="w-5 h-5 rounded border-low-contrast text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="text-body-sm text-on-surface-variant group-hover:text-on-surface flex-grow">Rajdhani / Shatabdi</span>
+<span class="text-label-sm text-outline">08</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group p-sm hover:bg-surface-container-low rounded-lg transition-colors">
+<input class="w-5 h-5 rounded border-low-contrast text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="text-body-sm text-on-surface-variant group-hover:text-on-surface flex-grow">Superfast / Express</span>
+<span class="text-label-sm text-outline">12</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group p-sm hover:bg-surface-container-low rounded-lg transition-colors">
+<input class="w-5 h-5 rounded border-low-contrast text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="text-body-sm text-on-surface-variant group-hover:text-on-surface flex-grow">Other Special</span>
+<span class="text-label-sm text-outline">04</span>
+</label>
+</div>
+</div>
+<!-- Filter Section: Classes -->
+<div>
+<h3 class="font-label-md text-on-surface mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">airline_seat_recline_extra</span>
+Preferred Class
+</h3>
+<div class="flex flex-wrap gap-sm">
+<button class="px-md py-xs bg-surface-container-high rounded-lg text-label-sm border border-transparent hover:border-primary transition-all">1A</button>
+<button class="px-md py-xs bg-primary text-on-primary rounded-lg text-label-sm font-bold shadow-sm">2A</button>
+<button class="px-md py-xs bg-surface-container-high rounded-lg text-label-sm border border-transparent hover:border-primary transition-all">3A</button>
+<button class="px-md py-xs bg-surface-container-high rounded-lg text-label-sm border border-transparent hover:border-primary transition-all">SL</button>
+<button class="px-md py-xs bg-surface-container-high rounded-lg text-label-sm border border-transparent hover:border-primary transition-all">3E</button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Results Listing -->
+<div class="md:col-span-9 space-y-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between px-sm gap-md">
+<div>
+<p class="text-body-sm text-on-surface-variant">Found <span class="font-bold text-on-surface">24 trains</span> for your journey</p>
+<div class="flex gap-xs mt-1">
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase">New Delhi</span>
+<span class="material-symbols-outlined text-[10px]">arrow_forward</span>
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase">Mumbai</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="text-label-sm text-outline">Sort results by:</span>
+<select class="bg-surface-container-lowest border border-low-contrast rounded-lg py-1 px-3 text-label-md text-primary focus:ring-1 focus:ring-primary cursor-pointer outline-none">
+<option>Departure (Earliest)</option>
+<option>Departure (Latest)</option>
+<option>Duration (Shortest)</option>
+<option>Arrival (Earliest)</option>
+</select>
+</div>
+</div>
+<!-- Train Card 1 (Rajdhani) -->
+<div class="bg-surface-container-lowest border border-low-contrast rounded-xl overflow-hidden hover:shadow-lg transition-all group">
+<div class="flex flex-col md:flex-row">
+<!-- Main Info -->
+<div class="flex-grow p-lg">
+<div class="flex flex-wrap items-start justify-between gap-md mb-lg">
+<div>
+<div class="flex items-center gap-sm flex-wrap">
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Mumbai Rajdhani Express</h3>
+<span class="px-sm py-0.5 bg-secondary-container text-on-secondary-container rounded text-[10px] font-bold uppercase tracking-wider">Rajdhani</span>
+</div>
+<p class="text-label-sm text-outline mt-xs font-medium">#12952 | Departs Daily</p>
+</div>
+<div class="bg-success text-on-primary px-lg py-1.5 rounded-full flex items-center gap-sm shadow-sm ring-4 ring-success/10">
+<span class="material-symbols-outlined text-[18px] animate-pulse">check_circle</span>
+<span class="text-label-sm font-bold uppercase tracking-wide">On Time</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-xl mb-md">
+<div class="text-center md:text-left">
+<div class="text-[32px] leading-none font-bold text-on-surface">16:55</div>
+<div class="text-label-md font-bold text-on-surface-variant mt-1">NDLS</div>
+<div class="text-label-sm text-outline">New Delhi</div>
+</div>
+<div class="flex-grow flex flex-col items-center relative px-xl">
+<span class="text-label-sm text-outline mb-xs bg-surface-container-lowest px-2 z-10 font-medium">15h 45m</span>
+<div class="w-full h-px bg-outline-variant relative">
+<div class="absolute -top-1 left-0 w-2.5 h-2.5 border-2 border-outline-variant bg-surface-container-lowest rounded-full"></div>
+<div class="absolute -top-1 right-0 w-2.5 h-2.5 border-2 border-outline-variant bg-surface-container-lowest rounded-full"></div>
+</div>
+<span class="material-symbols-outlined text-outline-variant mt-1 text-lg">train</span>
+</div>
+<div class="text-center md:text-right">
+<div class="text-[32px] leading-none font-bold text-on-surface">08:40</div>
+<div class="text-label-md font-bold text-on-surface-variant mt-1">MMCT</div>
+<div class="text-label-sm text-outline">Mumbai Central</div>
+</div>
+</div>
+</div>
+<!-- Class Selection / Pricing Side -->
+<div class="bg-surface-subtle md:w-80 p-lg md:border-l border-low-contrast flex flex-col justify-center">
+<div class="grid grid-cols-2 gap-sm">
+<div class="bg-surface-container-lowest border-2 border-primary p-sm rounded-lg cursor-pointer shadow-sm">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-bold text-label-md">2A</span>
+<span class="text-success text-[10px] font-bold">AVL 42</span>
+</div>
+<div class="text-headline-md font-bold text-on-surface">₹4,820</div>
+</div>
+<div class="bg-surface-container-lowest border border-low-contrast p-sm rounded-lg cursor-pointer hover:border-outline transition-all">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-bold text-label-md">3A</span>
+<span class="text-warning text-[10px] font-bold">WL 12</span>
+</div>
+<div class="text-headline-md font-bold text-on-surface">₹3,450</div>
+</div>
+<div class="bg-surface-container-lowest border border-low-contrast p-sm rounded-lg cursor-pointer hover:border-outline transition-all">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-bold text-label-md">1A</span>
+<span class="text-success text-[10px] font-bold">AVL 08</span>
+</div>
+<div class="text-headline-md font-bold text-on-surface">₹5,980</div>
+</div>
+<div class="flex items-center justify-center border-2 border-dashed border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container transition-colors group/more">
+<span class="text-label-sm text-outline font-bold group-hover/more:text-primary">+ View More</span>
+</div>
+</div>
+<button class="w-full mt-lg bg-[#2D2FB0] text-white py-3.5 rounded-lg font-bold text-label-md shadow-md hover:bg-[#1E1F8C] hover:shadow-lg transition-all active:scale-[0.98]">
+                                BOOK NOW
+                            </button>
+</div>
+</div>
+</div>
+<!-- Train Card 2 (Tejas) -->
+<div class="bg-surface-container-lowest border border-low-contrast rounded-xl overflow-hidden hover:shadow-lg transition-all group">
+<div class="flex flex-col md:flex-row">
+<div class="flex-grow p-lg">
+<div class="flex flex-wrap items-start justify-between gap-md mb-lg">
+<div>
+<div class="flex items-center gap-sm flex-wrap">
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">August Kranti Tejas Rajdhani</h3>
+<span class="px-sm py-0.5 bg-warning/10 text-warning rounded text-[10px] font-bold uppercase tracking-wider border border-warning/20">Tejas Rajdhani</span>
+</div>
+<p class="text-label-sm text-outline mt-xs font-medium">#12954 | Departs Daily</p>
+</div>
+<div class="bg-error text-on-primary px-lg py-1.5 rounded-full flex items-center gap-sm shadow-sm ring-4 ring-error/10">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span class="text-label-sm font-bold uppercase tracking-wide">10m Delayed</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-xl mb-md">
+<div class="text-center md:text-left">
+<div class="text-[32px] leading-none font-bold text-on-surface">17:15</div>
+<div class="text-label-md font-bold text-on-surface-variant mt-1">NZM</div>
+<div class="text-label-sm text-outline">H. Nizamuddin</div>
+</div>
+<div class="flex-grow flex flex-col items-center relative px-xl">
+<span class="text-label-sm text-outline mb-xs bg-surface-container-lowest px-2 z-10 font-medium">17h 50m</span>
+<div class="w-full h-px bg-outline-variant relative">
+<div class="absolute -top-1 left-0 w-2.5 h-2.5 border-2 border-outline-variant bg-surface-container-lowest rounded-full"></div>
+<div class="absolute -top-1 right-0 w-2.5 h-2.5 border-2 border-outline-variant bg-surface-container-lowest rounded-full"></div>
+</div>
+<span class="material-symbols-outlined text-outline-variant mt-1 text-lg">train</span>
+</div>
+<div class="text-center md:text-right">
+<div class="text-[32px] leading-none font-bold text-on-surface">11:05</div>
+<div class="text-label-md font-bold text-on-surface-variant mt-1">MMCT</div>
+<div class="text-label-sm text-outline">Mumbai Central</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-subtle md:w-80 p-lg md:border-l border-low-contrast flex flex-col justify-center">
+<div class="grid grid-cols-2 gap-sm">
+<div class="bg-surface-container-lowest border border-low-contrast p-sm rounded-lg cursor-pointer hover:border-outline transition-all">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-bold text-label-md">2A</span>
+<span class="text-success text-[10px] font-bold">AVL 28</span>
+</div>
+<div class="text-headline-md font-bold text-on-surface">₹4,210</div>
+</div>
+<div class="bg-surface-container-lowest border border-low-contrast p-sm rounded-lg cursor-pointer hover:border-outline transition-all">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-bold text-label-md">3A</span>
+<span class="text-success text-[10px] font-bold">AVL 114</span>
+</div>
+<div class="text-headline-md font-bold text-on-surface">₹3,120</div>
+</div>
+</div>
+<button class="w-full mt-lg bg-[#2D2FB0] text-white py-3.5 rounded-lg font-bold text-label-md shadow-md hover:bg-[#1E1F8C] hover:shadow-lg transition-all active:scale-[0.98]">
+                                BOOK NOW
+                            </button>
+</div>
+</div>
+</div>
+<!-- Train Card 3 (Garib Rath) -->
+<div class="bg-surface-container-lowest border border-low-contrast rounded-xl overflow-hidden hover:shadow-lg transition-all group">
+<div class="flex flex-col md:flex-row">
+<div class="flex-grow p-lg">
+<div class="flex flex-wrap items-start justify-between gap-md mb-lg">
+<div>
+<div class="flex items-center gap-sm flex-wrap">
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Mumbai Garib Rath</h3>
+<span class="px-sm py-0.5 bg-success/10 text-success rounded text-[10px] font-bold uppercase tracking-wider border border-success/20">Garib Rath</span>
+</div>
+<p class="text-label-sm text-outline mt-xs font-medium">#12215 | Mon, Tue, Thu, Sat</p>
+</div>
+<div class="bg-success text-on-primary px-lg py-1.5 rounded-full flex items-center gap-sm shadow-sm ring-4 ring-success/10">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="text-label-sm font-bold uppercase tracking-wide">On Time</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-xl mb-md">
+<div class="text-center md:text-left">
+<div class="text-[32px] leading-none font-bold text-on-surface">09:10</div>
+<div class="text-label-md font-bold text-on-surface-variant mt-1">DEC</div>
+<div class="text-label-sm text-outline">Delhi Cantt</div>
+</div>
+<div class="flex-grow flex flex-col items-center relative px-xl">
+<span class="text-label-sm text-outline mb-xs bg-surface-container-lowest px-2 z-10 font-medium">23h 05m</span>
+<div class="w-full h-px bg-outline-variant relative">
+<div class="absolute -top-1 left-0 w-2.5 h-2.5 border-2 border-outline-variant bg-surface-container-lowest rounded-full"></div>
+<div class="absolute -top-1 right-0 w-2.5 h-2.5 border-2 border-outline-variant bg-surface-container-lowest rounded-full"></div>
+</div>
+<span class="material-symbols-outlined text-outline-variant mt-1 text-lg">train</span>
+</div>
+<div class="text-center md:text-right">
+<div class="text-[32px] leading-none font-bold text-on-surface">08:15</div>
+<div class="text-label-md font-bold text-on-surface-variant mt-1">BDTS</div>
+<div class="text-label-sm text-outline">Bandra Terminus</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-subtle md:w-80 p-lg md:border-l border-low-contrast flex flex-col justify-center">
+<div class="grid grid-cols-1 gap-sm">
+<div class="bg-surface-container-lowest border border-low-contrast p-sm rounded-lg cursor-pointer hover:border-outline transition-all">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-bold text-label-md">3A</span>
+<span class="text-error text-[10px] font-bold">WL 45</span>
+</div>
+<div class="text-headline-md font-bold text-on-surface">₹1,245</div>
+</div>
+</div>
+<button class="w-full mt-lg bg-[#2D2FB0] text-white py-3.5 rounded-lg font-bold text-label-md shadow-md hover:bg-[#1E1F8C] hover:shadow-lg transition-all active:scale-[0.98]">
+                                BOOK NOW
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-low-contrast py-2xl px-margin-mobile md:px-margin-desktop mt-xl">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-md mb-xl">
+<div class="text-headline-sm font-headline-sm font-bold text-primary">RailGuide</div>
+<div class="flex flex-wrap justify-center gap-lg">
+<a class="text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors font-medium" href="#">Help Center</a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors font-medium" href="#">Privacy Policy</a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors font-medium" href="#">Terms of Service</a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors font-medium" href="#">Refund Rules</a>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center border-t border-outline-variant pt-lg gap-sm">
+<p class="text-body-sm text-on-surface-variant">© 2024 RailGuide. All rights reserved.</p>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">language</span>
+<span class="text-label-sm text-on-surface-variant cursor-pointer font-bold">English (IN)</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('.cursor-pointer').forEach(el => {
+            el.addEventListener('click', () => {
+                el.classList.add('scale-95');
+                setTimeout(() => el.classList.remove('scale-95'), 100);
+            });
+        });
+
+        // Simple filtering UI logic (visual only)
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                if(cb.checked) {
+                    cb.parentElement.classList.add('bg-surface-container');
+                    cb.nextElementSibling.classList.add('text-primary', 'font-bold');
+                } else {
+                    cb.parentElement.classList.remove('bg-surface-container');
+                    cb.nextElementSibling.classList.remove('text-primary', 'font-bold');
+                }
+            });
+        });
+    </script>
+</body></html>

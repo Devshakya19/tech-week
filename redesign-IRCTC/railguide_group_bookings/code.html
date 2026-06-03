@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Group Bookings | RailGuide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#fffbff",
+                        "on-surface": "#111c2d",
+                        "surface": "#f9f9ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#e3dfff",
+                        "inverse-on-surface": "#ecf1ff",
+                        "tertiary-container": "#74747e",
+                        "on-primary-fixed": "#07006c",
+                        "on-tertiary-fixed-variant": "#46464f",
+                        "inverse-primary": "#c0c1ff",
+                        "secondary": "#4e45d5",
+                        "primary-fixed": "#e1e0ff",
+                        "outline-variant": "#c7c4d7",
+                        "surface-dim": "#cfdaf2",
+                        "on-secondary-fixed": "#100069",
+                        "surface-subtle": "#F8FAFC",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-tertiary-fixed": "#1a1b23",
+                        "surface-container": "#e7eeff",
+                        "on-background": "#111c2d",
+                        "warning": "#F59E0B",
+                        "surface-bright": "#f9f9ff",
+                        "surface-container-low": "#f0f3ff",
+                        "background": "#f9f9ff",
+                        "primary-container": "#6063ee",
+                        "outline": "#767586",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#dee8ff",
+                        "tertiary-fixed": "#e3e1ed",
+                        "on-secondary-fixed-variant": "#372abf",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#263143",
+                        "error": "#EF4444",
+                        "info": "#3B82F6",
+                        "success": "#10B981",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#d8e3fb",
+                        "secondary-container": "#6860ef",
+                        "on-tertiary-container": "#fffbff",
+                        "on-surface-variant": "#464554",
+                        "primary": "#4648d4",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#494bd6",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "tertiary-fixed-dim": "#c7c5d1",
+                        "on-primary-container": "#fffbff",
+                        "border-low-contrast": "#E2E8F0",
+                        "tertiary": "#5b5b65"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "margin-desktop": "64px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen">
+<!-- TopNavBar -->
+<header class="w-full h-16 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm border-b border-border-low-contrast dark:border-outline-variant sticky top-0 z-50">
+<div class="flex justify-between items-center px-gutter max-w-[1200px] mx-auto h-full">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">RailGuide</span>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Bookings</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Schedules</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Stations</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex items-center bg-surface-container rounded-full px-4 py-1.5 border border-outline-variant">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48" placeholder="Search trips..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary">
+<img alt="User profile photo" data-alt="A professional headshot of a smiling man with clean-cut features against a soft, neutral studio background. The lighting is bright and even, reflecting a corporate yet approachable aesthetic. The color palette is composed of natural skin tones and a subtle blue-grey background, maintaining high clarity and a modern feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdlmBfazOZVciw5XAAz8DPSyKS9SXnjSB6hEZoZvNQFEIUqN7uJzwug4L7BEjkZp8FFr9J3_a0gm7mZkO6bQ7iixT00mtCgsWkQ4VZp6wIF67_lHBbJEBbKWOzzL1QTfmupmYC_FJsUuCK7Un8LOmK7a2QZvcUsnW1OAX1vlge-P-9rzSpqwD2b4Ucu7-vHQJscxHaLg4mMIiZQ-CQb8JavNXj42XGeY4kO52q72dAbN-A04CqMQtihdmGkDYHgYMcO6CYfYrJhCk"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-gutter py-2xl">
+<!-- Hero Section -->
+<section class="relative rounded-xl overflow-hidden mb-2xl bg-primary text-on-primary p-xl md:p-2xl flex flex-col md:flex-row items-center gap-xl">
+<div class="z-10 relative flex-1">
+<h1 class="font-headline-xl text-headline-xl mb-md">Seamless Group Travel for Everyone</h1>
+<p class="font-body-lg text-body-lg opacity-90 max-w-xl">
+                    Whether it's a corporate retreat, school trip, or a large family gathering, RailGuide makes booking for 6+ passengers simple, efficient, and cost-effective.
+                </p>
+<div class="mt-lg flex gap-md">
+<a class="bg-on-primary text-primary px-xl py-3 rounded-lg font-label-md hover:bg-secondary-fixed transition-colors shadow-lg" href="#form-section">Start Inquiry</a>
+<button class="border border-on-primary text-on-primary px-xl py-3 rounded-lg font-label-md hover:bg-white/10 transition-colors">Learn More</button>
+</div>
+</div>
+<div class="flex-1 w-full md:w-auto h-64 md:h-80 rounded-lg overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="A diverse group of happy friends and colleagues laughing together inside a modern, high-tech train carriage with large panoramic windows. The interior is bright with natural daylight, featuring sleek purple and white accents that match the RailGuide brand. The mood is energetic, reliable, and full of joyful movement, showcasing a premium travel experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARFJPCEUzEoxATSga4Sra_87QHjmKSyvTWuiPPb8n514c4h96Om4gSFABPwhDfv55yaIqwdWoYCT4BCv_sm4ngs4MJvXwCfN0E7sauqkYYXgwx6IVYU-DCqIocq6Ozd7Y6mwK2FZI6efyR_XrlC5i3B2p8TRrzJIGZndEkKDv10XDP5wsat0_f-ym8vVRQ4EmobHWPXZTMHCt8W-GI3bDoyiRPfcfFi32H6zN2ZIShDWJOpcO-Pr0tV7lplIv39CDftWE8tLJb8KM"/>
+</div>
+</section>
+<!-- Bento Grid: Process & Benefits -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-lg mb-2xl">
+<div class="md:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Process Step 1 -->
+<div class="bg-surface-container-low border border-border-low-contrast p-lg rounded-xl flex flex-col gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-xs">1. Submit Inquiry</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fill out our simple form with your group size, destination, and preferred travel dates.</p>
+</div>
+</div>
+<!-- Process Step 2 -->
+<div class="bg-surface-container-low border border-border-low-contrast p-lg rounded-xl flex flex-col gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-xs">2. Get a Quote</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Our dedicated group travel specialists will find the best fares and routes within 24 hours.</p>
+</div>
+</div>
+<!-- Process Step 3 -->
+<div class="bg-surface-container-low border border-border-low-contrast p-lg rounded-xl flex flex-col gap-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-xs">3. Secure Booking</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Confirm your itinerary with a small deposit. Final passenger names aren't needed until later.</p>
+</div>
+</div>
+<!-- Process Step 4 -->
+<div class="bg-surface-container-low border border-border-low-contrast p-lg rounded-xl flex flex-col gap-md">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="train">train</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-xs">4. Travel Together</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Receive your tickets digitally and enjoy a coordinated journey with your entire group.</p>
+</div>
+</div>
+</div>
+<!-- Corporate/Special Inquiry Card -->
+<div class="md:col-span-4 bg-inverse-surface text-inverse-on-surface p-lg rounded-xl flex flex-col justify-between shadow-lg">
+<div>
+<span class="bg-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-md inline-block">Premium Services</span>
+<h3 class="font-headline-md text-headline-md mb-sm">Corporate &amp; Event Travel</h3>
+<p class="font-body-sm text-body-sm opacity-80 mb-lg">
+                        Need an entire carriage? Planning a conference across multiple cities? Our bespoke corporate team handles high-volume ticketing, branding opportunities, and onboard catering.
+                    </p>
+<ul class="flex flex-col gap-sm mb-xl">
+<li class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-container" data-icon="verified">verified</span>
+<span class="font-label-sm">Invoicing &amp; VAT receipts</span>
+</li>
+<li class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-container" data-icon="verified">verified</span>
+<span class="font-label-sm">Private carriage hire</span>
+</li>
+<li class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-container" data-icon="verified">verified</span>
+<span class="font-label-sm">Dedicated Account Manager</span>
+</li>
+</ul>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-lg font-label-md hover:brightness-110 active:scale-95 transition-all">
+                    Inquire for Events
+                </button>
+</div>
+</section>
+<!-- Form Section -->
+<section class="bg-surface-container-lowest border border-border-low-contrast rounded-2xl shadow-sm overflow-hidden flex flex-col lg:flex-row" id="form-section">
+<div class="lg:w-1/3 bg-surface-container-high p-xl">
+<h2 class="font-headline-lg text-headline-lg mb-md">Group Booking Inquiry</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl">
+                    Tell us about your trip. One of our experts will contact you with a tailored proposal.
+                </p>
+<div class="space-y-lg">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="savings">savings</span>
+<div>
+<p class="font-label-md">Save up to 25%</p>
+<p class="font-body-sm text-on-surface-variant">Discounts automatically applied for groups over 10.</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="event_seat">event_seat</span>
+<div>
+<p class="font-label-md">Guaranteed Seating</p>
+<p class="font-body-sm text-on-surface-variant">We ensure your group is seated together in the same zone.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-2/3 p-xl">
+<form class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Primary Contact Name</label>
+<input class="border border-border-low-contrast rounded-lg p-3 focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all" placeholder="John Doe" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Email Address</label>
+<input class="border border-border-low-contrast rounded-lg p-3 focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all" placeholder="john@example.com" type="email"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Origin Station</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-outline" data-icon="location_on">location_on</span>
+<input class="w-full border border-border-low-contrast rounded-lg p-3 pl-10 focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all" placeholder="London Kings Cross" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Destination Station</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-outline" data-icon="flag">flag</span>
+<input class="w-full border border-border-low-contrast rounded-lg p-3 pl-10 focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all" placeholder="Edinburgh Waverley" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Travel Date</label>
+<input class="border border-border-low-contrast rounded-lg p-3 focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all" type="date"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Passenger Count</label>
+<div class="flex items-center bg-surface-container rounded-lg p-1">
+<button class="w-10 h-10 flex items-center justify-center rounded-md hover:bg-white transition-colors" type="button">-</button>
+<input class="bg-transparent border-none text-center flex-1 font-bold focus:ring-0" min="6" type="number" value="6"/>
+<button class="w-10 h-10 flex items-center justify-center rounded-md hover:bg-white transition-colors" type="button">+</button>
+</div>
+</div>
+<div class="md:col-span-2 flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Special Requirements (Optional)</label>
+<textarea class="border border-border-low-contrast rounded-lg p-3 focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all" placeholder="Wheelchair access, catering needs, or preferred travel time..." rows="3"></textarea>
+</div>
+<div class="md:col-span-2 flex items-center gap-sm">
+<input class="w-5 h-5 rounded border-border-low-contrast text-primary focus:ring-primary" id="terms" type="checkbox"/>
+<label class="font-body-sm text-on-surface-variant" for="terms">I agree to the <a class="text-primary hover:underline" href="#">Group Booking Terms &amp; Conditions</a></label>
+</div>
+<div class="md:col-span-2 mt-md">
+<button class="bg-primary text-on-primary w-full py-4 rounded-xl font-headline-md text-headline-md hover:bg-secondary active:scale-[0.98] transition-all shadow-md" type="submit">
+                            Submit Inquiry
+                        </button>
+</div>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl bg-surface-container-low dark:bg-inverse-surface border-t border-border-low-contrast dark:border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-[1200px] mx-auto gap-md">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">RailGuide</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">© 2024 RailGuide. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-lg">
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+<!-- FAB (Suppressed on this transactional/focused screen per rules) -->
+<script>
+        // Simple micro-interactions for the form
+        document.querySelectorAll('input, textarea').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.querySelector('label')?.classList.add('text-primary');
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.querySelector('label')?.classList.remove('text-primary');
+            });
+        });
+
+        // Numeric stepper logic
+        const stepperInput = document.querySelector('input[type="number"]');
+        const [minusBtn, plusBtn] = document.querySelectorAll('input[type="number"] + button, button + input[type="number"]');
+        
+        document.querySelectorAll('.bg-surface-container button').forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                let val = parseInt(stepperInput.value);
+                if (index === 0 && val > 6) stepperInput.value = val - 1;
+                if (index === 1) stepperInput.value = val + 1;
+            });
+        });
+    </script>
+</body></html>

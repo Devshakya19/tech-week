@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RailGuide | Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E2E8F0;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "success": "#10B981",
+                      "on-secondary-container": "#fffbff",
+                      "on-tertiary-fixed": "#1a1b23",
+                      "error": "#EF4444",
+                      "secondary-fixed": "#e3dfff",
+                      "info": "#3B82F6",
+                      "on-surface": "#111c2d",
+                      "on-primary-container": "#fffbff",
+                      "tertiary": "#5b5b65",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-highest": "#d8e3fb",
+                      "tertiary-fixed-dim": "#c7c5d1",
+                      "surface-dim": "#cfdaf2",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-container": "#fffbff",
+                      "surface-variant": "#d8e3fb",
+                      "surface-tint": "#494bd6",
+                      "warning": "#F59E0B",
+                      "inverse-surface": "#263143",
+                      "on-error": "#ffffff",
+                      "surface-subtle": "#F8FAFC",
+                      "primary-container": "#6063ee",
+                      "on-secondary-fixed-variant": "#372abf",
+                      "on-primary": "#ffffff",
+                      "outline": "#767586",
+                      "on-error-container": "#93000a",
+                      "background": "#f9f9ff",
+                      "on-primary-fixed": "#07006c",
+                      "surface-container-low": "#f0f3ff",
+                      "primary-fixed": "#e1e0ff",
+                      "tertiary-fixed": "#e3e1ed",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-high": "#dee8ff",
+                      "secondary-fixed-dim": "#c3c0ff",
+                      "primary": "#4648d4",
+                      "on-surface-variant": "#464554",
+                      "secondary": "#4e45d5",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "secondary-container": "#6860ef",
+                      "error-container": "#ffdad6",
+                      "surface": "#f9f9ff",
+                      "surface-container": "#e7eeff",
+                      "on-secondary-fixed": "#100069",
+                      "inverse-on-surface": "#ecf1ff",
+                      "on-tertiary-fixed-variant": "#46464f",
+                      "on-background": "#111c2d",
+                      "outline-variant": "#c7c4d7",
+                      "inverse-primary": "#c0c1ff",
+                      "border-low-contrast": "#E2E8F0",
+                      "surface-bright": "#f9f9ff",
+                      "tertiary-container": "#74747e",
+                      "primary-fixed-dim": "#c0c1ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "gutter": "24px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "margin-desktop": "64px",
+                      "margin-mobile": "16px",
+                      "2xl": "48px",
+                      "md": "16px",
+                      "base": "8px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Manrope"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-xl": ["Manrope"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Manrope"],
+                      "headline-lg": ["Manrope"],
+                      "body-sm": ["Inter"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden lg:flex flex-col h-screen w-64 bg-surface border-r border-low-contrast sticky top-0">
+<div class="px-6 py-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">RailGuide</h1>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Premium Travel</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-on-surface-variant hover:bg-surface-container-low px-4 py-3 mx-2 rounded-lg flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-body-md text-body-md">Home</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low px-4 py-3 mx-2 rounded-lg flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="train">train</span>
+<span class="font-body-md text-body-md">My Trips</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low px-4 py-3 mx-2 rounded-lg flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="font-body-md text-body-md">Loyalty Program</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low px-4 py-3 mx-2 rounded-lg flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-body-md text-body-md">Help Center</span>
+</a>
+<a class="bg-primary-container text-on-primary-container font-semibold rounded-lg mx-2 px-4 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-low-contrast flex items-center gap-3">
+<img alt="User Profile Picture" class="w-10 h-10 rounded-full border-2 border-primary-fixed shadow-sm" data-alt="A professional studio portrait of a confident middle-aged man with short groomed hair, smiling warmly. The lighting is soft and directional, typical of corporate executive photography. The background is a clean, neutral gradient of soft blues and whites to match a modern light-mode UI aesthetic. The overall mood is trustworthy and approachable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQje-UXuB4cVfKXMpbagLb53SLzBtQGcySVLWSMZad20gSzZxjp2WWfNkRyTDCZ3WAafa_qRkChsmItXJmbM92VqezUpbHZiQWrfnuYVYyobk0vgZEX43F18IcK8oA5rdij-jaYEHpCAjMBlbKBWpLvpo5Z0fU5d94hNvd5TB_wZlfIH9y_EifMx2GKMecy7LTuB6pf_uPqXF8aP6vlFlhN_1F2LE_SpSc7P_md0oZ50lbNBXv6yNxtnddJEP6akUPzo7aZyG26_M"/>
+<div class="overflow-hidden">
+<p class="font-label-md text-label-md truncate">Marcus Sterling</p>
+<p class="text-on-surface-variant text-[10px]">Elite Member</p>
+</div>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar (Mobile & Tablet) -->
+<header class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 bg-surface border-b border-low-contrast shadow-sm sticky top-0 z-40 lg:static">
+<h1 class="font-headline-md text-headline-md font-bold text-primary lg:hidden">RailGuide</h1>
+<h2 class="hidden lg:block font-headline-md text-headline-md font-bold text-primary">Settings</h2>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant active:scale-95 transition-transform" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-primary active:scale-95 transition-transform" data-icon="account_circle">account_circle</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop bg-background overflow-y-auto pb-24 lg:pb-margin-desktop">
+<div class="max-w-4xl mx-auto space-y-lg">
+<!-- Bento Grid Layout for Settings Sections -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Personal Information (Primary Focus) -->
+<section class="md:col-span-8 bg-surface-container-lowest border border-low-contrast rounded-xl p-md shadow-sm">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+                                Personal Information
+                            </h3>
+<button class="text-primary font-label-md text-label-md hover:underline">Edit</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="text-on-surface-variant font-label-sm text-label-sm">Full Name</label>
+<div class="bg-surface-container-low px-md py-sm rounded-lg border border-transparent font-body-md text-body-md">Marcus Sterling</div>
+</div>
+<div class="space-y-xs">
+<label class="text-on-surface-variant font-label-sm text-label-sm">Display Name</label>
+<div class="bg-surface-container-low px-md py-sm rounded-lg border border-transparent font-body-md text-body-md">M. Sterling</div>
+</div>
+<div class="space-y-xs sm:col-span-2">
+<label class="text-on-surface-variant font-label-sm text-label-sm">Email Address</label>
+<div class="bg-surface-container-low px-md py-sm rounded-lg border border-transparent font-body-md text-body-md flex items-center justify-between">
+<span>marcus.sterling@corporate.com</span>
+<span class="text-success text-xs font-bold px-2 py-0.5 bg-success/10 rounded-full">Verified</span>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="text-on-surface-variant font-label-sm text-label-sm">Phone Number</label>
+<div class="bg-surface-container-low px-md py-sm rounded-lg border border-transparent font-body-md text-body-md">+1 (555) 123-4567</div>
+</div>
+<div class="space-y-xs">
+<label class="text-on-surface-variant font-label-sm text-label-sm">Preferred Language</label>
+<div class="bg-surface-container-low px-md py-sm rounded-lg border border-transparent font-body-md text-body-md">English (UK)</div>
+</div>
+</div>
+</section>
+<!-- Security Overview (Compact) -->
+<section class="md:col-span-4 bg-primary text-on-primary rounded-xl p-md shadow-lg flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md mb-xs flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+                                Security
+                            </h3>
+<p class="font-body-sm text-body-sm opacity-90">Keep your account and transactions safe.</p>
+</div>
+<div class="mt-lg space-y-sm">
+<div class="flex items-center justify-between bg-white/10 p-sm rounded-lg">
+<span class="font-label-md text-label-md">Two-Factor Auth</span>
+<span class="text-xs bg-white text-primary px-2 py-0.5 rounded font-bold uppercase">ON</span>
+</div>
+<button class="w-full py-sm bg-white text-primary font-label-md text-label-md rounded-lg shadow-sm hover:bg-surface-container-low transition-colors">
+                                Update Password
+                            </button>
+</div>
+</section>
+<!-- Saved Travelers (Asymmetric Card) -->
+<section class="md:col-span-6 bg-surface-container-lowest border border-low-contrast rounded-xl p-md shadow-sm">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="group">group</span>
+                                Saved Travelers
+                            </h3>
+<button class="material-symbols-outlined text-primary p-1 bg-primary-container/20 rounded-full" data-icon="add">add</button>
+</div>
+<div class="space-y-sm">
+<div class="flex items-center gap-md p-sm border border-low-contrast rounded-lg hover:border-primary transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-primary font-bold">AS</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md">Angela Sterling</p>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Spouse • Adult</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center gap-md p-sm border border-low-contrast rounded-lg hover:border-primary transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant font-bold">JS</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md">Julian Sterling</p>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Child • 8 Years</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Notification Preferences -->
+<section class="md:col-span-6 bg-surface-container-lowest border border-low-contrast rounded-xl p-md shadow-sm">
+<h3 class="font-headline-md text-headline-md mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="notifications_active">notifications_active</span>
+                            Notifications
+                        </h3>
+<div class="space-y-md">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md">Trip Delays &amp; Updates</p>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Instant alerts for your booked trains</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md">Email Marketing</p>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Personalized deals and rewards news</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md">SMS Notifications</p>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Urgent platform security alerts</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Footer Actions -->
+<div class="md:col-span-12 flex flex-col sm:flex-row items-center justify-between gap-md pt-md border-t border-low-contrast">
+<div class="text-on-surface-variant font-body-sm text-body-sm text-center sm:text-left">
+                            Member since Oct 2021 • <span class="text-primary font-bold">Elite Tier</span>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm font-label-md text-label-md text-error hover:bg-error-container/10 rounded-lg transition-colors">Deactivate Account</button>
+<button class="px-md py-sm bg-primary text-on-primary font-label-md text-label-md rounded-lg shadow-sm hover:bg-secondary transition-all">Save Changes</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface border-t border-low-contrast shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="stars">stars</span>
+<span class="font-label-sm text-label-sm">Rewards</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Account</span>
+</a>
+</nav>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+        document.querySelectorAll('input[type="checkbox"]').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const parent = this.closest('label');
+                if(this.checked) {
+                    parent.classList.add('scale-105');
+                    setTimeout(() => parent.classList.remove('scale-105'), 200);
+                }
+            });
+        });
+
+        // Hover effect for traveler cards
+        const travelerCards = document.querySelectorAll('.group');
+        travelerCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body></html>

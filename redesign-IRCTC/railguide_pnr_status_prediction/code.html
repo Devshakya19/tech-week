@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RailGuide | PNR Status &amp; Prediction</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "success": "#10B981",
+                "on-background": "#111c2d",
+                "surface-container-high": "#dee8ff",
+                "primary-fixed-dim": "#c0c1ff",
+                "secondary": "#4e45d5",
+                "surface-bright": "#f9f9ff",
+                "outline-variant": "#c7c4d7",
+                "on-secondary-container": "#fffbff",
+                "on-primary": "#ffffff",
+                "background": "#f9f9ff",
+                "surface-container": "#e7eeff",
+                "secondary-container": "#6860ef",
+                "on-secondary-fixed": "#100069",
+                "on-tertiary-fixed-variant": "#46464f",
+                "surface-container-lowest": "#ffffff",
+                "tertiary-fixed-dim": "#c7c5d1",
+                "secondary-fixed": "#e3dfff",
+                "inverse-surface": "#263143",
+                "on-surface": "#111c2d",
+                "on-error-container": "#93000a",
+                "on-tertiary-container": "#fffbff",
+                "tertiary-fixed": "#e3e1ed",
+                "primary": "#4648d4",
+                "outline": "#767586",
+                "surface-subtle": "#F8FAFC",
+                "primary-container": "#6063ee",
+                "tertiary": "#5b5b65",
+                "on-secondary": "#ffffff",
+                "on-surface-variant": "#464554",
+                "surface-container-low": "#f0f3ff",
+                "secondary-fixed-dim": "#c3c0ff",
+                "on-primary-fixed-variant": "#2f2ebe",
+                "info": "#3B82F6",
+                "surface-container-highest": "#d8e3fb",
+                "surface-tint": "#494bd6",
+                "on-secondary-fixed-variant": "#372abf",
+                "surface-variant": "#d8e3fb",
+                "inverse-primary": "#c0c1ff",
+                "on-tertiary": "#ffffff",
+                "primary-fixed": "#e1e0ff",
+                "on-error": "#ffffff",
+                "surface": "#f9f9ff",
+                "on-primary-fixed": "#07006c",
+                "on-primary-container": "#fffbff",
+                "tertiary-container": "#74747e",
+                "surface-dim": "#cfdaf2",
+                "error": "#EF4444",
+                "error-container": "#ffdad6",
+                "warning": "#F59E0B",
+                "border-low-contrast": "#E2E8F0",
+                "on-tertiary-fixed": "#1a1b23",
+                "inverse-on-surface": "#ecf1ff"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "2xl": "48px",
+                "gutter": "24px",
+                "xl": "32px",
+                "sm": "8px",
+                "md": "16px",
+                "margin-mobile": "16px",
+                "base": "8px",
+                "lg": "24px",
+                "xs": "4px",
+                "margin-desktop": "64px"
+              },
+              "fontFamily": {
+                "label-sm": ["Inter"],
+                "label-md": ["Inter"],
+                "body-sm": ["Inter"],
+                "body-lg": ["Inter"],
+                "headline-lg-mobile": ["Manrope"],
+                "body-md": ["Inter"],
+                "headline-lg": ["Manrope"],
+                "headline-xl": ["Manrope"],
+                "headline-md": ["Manrope"]
+              },
+              "fontSize": {
+                "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .pnr-input-shadow {
+            box-shadow: 0 10px 40px -10px rgba(70, 72, 212, 0.15);
+        }
+        .ticket-perforation {
+            background-image: radial-gradient(circle at 0 50%, transparent 12px, #ffffff 13px);
+            background-size: 24px 100%;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-on-surface border-b border-low-contrast dark:border-outline-variant shadow-sm dark:shadow-none docked full-width top-0 sticky z-50">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">RailGuide</span>
+<div class="hidden md:flex gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors px-3 py-1 rounded" href="#">Home</a>
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed font-bold border-b-2 border-primary active:scale-95 transition-transform" href="#">Bookings</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors px-3 py-1 rounded" href="#">Rewards</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed p-2 rounded-full hover:bg-surface-container-low transition-colors">notifications</button>
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed p-2 rounded-full hover:bg-surface-container-low transition-colors">account_circle</button>
+</div>
+</nav>
+</header>
+<main class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-xl lg:py-2xl">
+<!-- PNR Search Hero Section -->
+<section class="mb-2xl text-center">
+<h1 class="font-headline-xl text-headline-xl mb-md text-on-background">Check PNR Status</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-2xl mx-auto">Track your journey in real-time with our data-driven confirmation probability engine.</p>
+<div class="relative max-w-2xl mx-auto">
+<div class="flex flex-col md:flex-row gap-4 p-4 bg-white rounded-xl pnr-input-shadow border border-border-low-contrast">
+<div class="flex-grow flex items-center px-4 bg-surface-container-low rounded-lg focus-within:ring-2 ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-outline mr-3">confirmation_number</span>
+<input class="w-full py-4 bg-transparent border-none focus:ring-0 font-body-md text-on-surface placeholder:text-outline" maxlength="10" placeholder="Enter 10-digit PNR Number" type="text" value="4238810925"/>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-xl py-4 rounded-lg hover:bg-secondary transition-all active:scale-95 flex items-center justify-center gap-2">
+                        Check Status <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="mt-4 flex flex-wrap justify-center gap-4">
+<span class="font-label-sm text-label-sm text-outline">Recent Searches:</span>
+<button class="font-label-sm text-label-sm text-primary hover:underline">2881-203-911</button>
+<button class="font-label-sm text-label-sm text-primary hover:underline">9402-113-552</button>
+</div>
+</div>
+</section>
+<!-- Main Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Status & Prediction -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Status Card -->
+<div class="bg-white border border-border-low-contrast rounded-xl shadow-sm overflow-hidden">
+<div class="bg-primary p-md flex justify-between items-center text-on-primary">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">train</span>
+<div>
+<p class="font-label-sm text-label-sm opacity-80 uppercase tracking-wider">Train 12002</p>
+<p class="font-headline-md text-headline-md leading-tight">Bhopal Shatabdi Exp</p>
+</div>
+</div>
+<div class="bg-white/20 backdrop-blur-md px-4 py-2 rounded-lg text-right">
+<p class="font-label-sm text-label-sm opacity-90">Travel Date</p>
+<p class="font-label-md text-label-md">Oct 24, 2023</p>
+</div>
+</div>
+<div class="p-xl grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- Booking Status -->
+<div class="flex flex-col justify-center border-r border-border-low-contrast pr-xl">
+<p class="font-label-sm text-label-sm text-outline mb-2">Current Status</p>
+<div class="flex items-end gap-3 mb-4">
+<span class="text-5xl font-bold text-success">CNF</span>
+<div class="bg-success/10 text-success px-2 py-1 rounded text-xs font-bold self-start mt-1">CONFIRMED</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Coach <span class="font-bold text-on-surface">C4</span>, Berth <span class="font-bold text-on-surface">42</span> (Window)</p>
+</div>
+<!-- Prediction Tool -->
+<div class="flex flex-col justify-center">
+<p class="font-label-sm text-label-sm text-outline mb-2">Probability Engine</p>
+<div class="flex items-center gap-6">
+<div class="relative w-24 h-24">
+<svg class="w-full h-full" viewbox="0 0 36 36">
+<path class="text-surface-container-high stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3"></path>
+<path class="text-primary stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="98, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center flex-col">
+<span class="font-headline-md text-headline-md text-primary">98%</span>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">High Confirmation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Based on 2,400+ historical trends for this route.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Journey Timeline -->
+<div class="bg-white border border-border-low-contrast rounded-xl p-xl shadow-sm">
+<h3 class="font-headline-md text-headline-md mb-xl">Journey Timeline</h3>
+<div class="relative flex flex-col md:flex-row justify-between gap-8 md:gap-0">
+<!-- Connector Line -->
+<div class="hidden md:block absolute top-10 left-12 right-12 h-1 bg-surface-container-high z-0"></div>
+<!-- Station 1 -->
+<div class="relative z-10 flex md:flex-col items-center gap-4 md:text-center flex-1">
+<div class="w-20 h-20 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-headline-md shadow-md">NDLS</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">New Delhi</p>
+<p class="font-label-sm text-label-sm text-primary">06:00 AM</p>
+<div class="mt-2 inline-flex items-center gap-1 text-success text-[10px] font-bold px-2 py-0.5 rounded bg-success/10 uppercase">On Time</div>
+</div>
+</div>
+<!-- Station 2 (Intermediate) -->
+<div class="relative z-10 flex md:flex-col items-center gap-4 md:text-center flex-1">
+<div class="w-12 h-12 rounded-full bg-white border-4 border-surface-container-high text-outline flex items-center justify-center font-bold text-label-md md:mt-4">AGC</div>
+<div class="md:hidden">
+<p class="font-label-md text-label-md text-on-surface">Agra Cantt</p>
+<p class="font-label-sm text-label-sm text-outline">07:50 AM</p>
+</div>
+<div class="hidden md:block mt-4">
+<p class="font-label-md text-label-md text-on-surface">Agra Cantt</p>
+<p class="font-label-sm text-label-sm text-outline">07:50 AM</p>
+</div>
+</div>
+<!-- Station 3 -->
+<div class="relative z-10 flex md:flex-col items-center gap-4 md:text-center flex-1">
+<div class="w-20 h-20 rounded-full bg-white border-4 border-primary text-primary flex items-center justify-center font-bold text-headline-md shadow-sm">HBJ</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Habibganj</p>
+<p class="font-label-sm text-label-sm text-primary">02:05 PM</p>
+<p class="mt-2 font-label-sm text-label-sm text-outline italic">Platform 1</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Digital Ticket & Tools -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- Digital Ticket Preview -->
+<div class="relative bg-white border border-border-low-contrast rounded-xl shadow-lg overflow-hidden flex flex-col min-h-[500px]">
+<!-- Ticket Header -->
+<div class="p-md bg-inverse-surface text-inverse-on-surface flex justify-between items-center">
+<span class="font-label-md text-label-md tracking-widest uppercase">Boarding Pass</span>
+<span class="material-symbols-outlined">contactless</span>
+</div>
+<!-- Ticket Body -->
+<div class="p-xl flex-grow">
+<div class="flex justify-between items-start mb-xl">
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase mb-1">Passenger</p>
+<p class="font-headline-md text-headline-md text-on-surface">Rahul Sharma</p>
+</div>
+<img alt="Booking QR Code" class="w-16 h-16 rounded border border-surface-container-high" data-alt="A clean and sharp minimalist QR code generated for a high-end digital boarding pass. The QR code is perfectly centered on a white background with subtle rounded corners. The visual style is modern, technical, and data-driven, reflecting a secure and reliable railway booking system. The lighting is neutral and even, ensuring high legibility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANdZ8f1qttabtcjwwa3PvpUMdqmum4VJwU6TFjUlp84CN-qVnr0hwbHC5RdyyW-g-63coQO63cv1yGy3pGYDYEHZqUE2OJeB2GLQcWg6VE1WNsM3PePkfi1jcXk_8krLO4uoHHi6-m7Qr-dJZcdc3mFC1NaVueKXqj7cBzDCs6BZ9rrveX2A9hg-1YBYGTmWSLMgJo548qsRqsX9A06qQZgk0FNoGQgw9nOfy3cJQ0cIcGmEXJ7aW3MeaCGfHSUVTpz9o0yhYVwN8"/>
+</div>
+<div class="grid grid-cols-2 gap-y-md gap-x-gutter mb-xl">
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase">Seat</p>
+<p class="font-label-md text-label-md text-on-surface">42 (Window)</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase">Coach</p>
+<p class="font-label-md text-label-md text-on-surface">C4 - AC Chair</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase">PNR No.</p>
+<p class="font-label-md text-label-md text-on-surface">4238810925</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase">Quota</p>
+<p class="font-label-md text-label-md text-on-surface">General</p>
+</div>
+</div>
+<div class="mb-xl">
+<p class="font-label-sm text-label-sm text-outline uppercase mb-2">Service Details</p>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+<span class="font-body-sm text-body-sm">Veg Meal Selection</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="font-body-sm text-body-sm">Charging Port Available</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Perforation Effect -->
+<div class="h-6 w-full flex items-center overflow-hidden">
+<div class="flex-grow border-t-2 border-dashed border-border-low-contrast"></div>
+<div class="w-8 h-8 rounded-full bg-surface -mr-4 border border-border-low-contrast"></div>
+<div class="w-8 h-8 rounded-full bg-surface -ml-4 border border-border-low-contrast"></div>
+<div class="flex-grow border-t-2 border-dashed border-border-low-contrast"></div>
+</div>
+<!-- Footer Action -->
+<div class="p-xl bg-surface-container-low flex gap-3">
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-secondary transition-all active:scale-95">
+<span class="material-symbols-outlined">download</span> Download
+                        </button>
+<button class="w-12 h-12 border border-primary text-primary rounded-lg flex items-center justify-center hover:bg-primary/5 transition-all active:scale-95">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+<!-- Contextual Banner -->
+<div class="bg-primary-container p-xl rounded-xl text-on-primary-container relative overflow-hidden group">
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-9xl opacity-10 group-hover:rotate-12 transition-transform duration-500">stars</span>
+<h4 class="font-headline-md text-headline-md mb-2 relative z-10">Earn 450 Points</h4>
+<p class="font-body-sm text-body-sm mb-4 relative z-10">Complete this journey to unlock Silver Status and priority boarding for your next trip.</p>
+<button class="font-label-md text-label-md bg-white text-primary px-4 py-2 rounded-lg relative z-10 hover:shadow-lg transition-shadow">Join Rewards</button>
+</div>
+</div>
+</div>
+<!-- Additional Info / Tips -->
+<section class="mt-2xl grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="p-lg bg-surface-container-low rounded-xl border border-border-low-contrast flex items-start gap-4">
+<span class="material-symbols-outlined text-warning p-2 bg-white rounded-lg shadow-sm">tips_and_updates</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Pro Tip</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Confirmed tickets are usually non-transferable. Carry original ID proof.</p>
+</div>
+</div>
+<div class="p-lg bg-surface-container-low rounded-xl border border-border-low-contrast flex items-start gap-4">
+<span class="material-symbols-outlined text-info p-2 bg-white rounded-lg shadow-sm">verified_user</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Secure Status</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time sync with PRS servers for 100% accuracy.</p>
+</div>
+</div>
+<div class="p-lg bg-surface-container-low rounded-xl border border-border-low-contrast flex items-start gap-4">
+<span class="material-symbols-outlined text-success p-2 bg-white rounded-lg shadow-sm">event_repeat</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Auto-Refresh</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Status updates automatically every 15 minutes.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface dark:bg-inverse-surface border-t border-low-contrast dark:border-outline-variant shadow-lg dark:shadow-none rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:text-primary transition-all active:scale-90">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:text-primary transition-all active:scale-90">
+<span class="material-symbols-outlined">stars</span>
+<span class="font-label-sm text-label-sm">Rewards</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:text-primary transition-all active:scale-90">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Account</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for the search bar
+        const pnrInput = document.querySelector('input[type="text"]');
+        pnrInput.addEventListener('focus', () => {
+            pnrInput.parentElement.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        pnrInput.addEventListener('blur', () => {
+            pnrInput.parentElement.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+
+        // Atmosphere effect: Random subtle pulse on the probability engine
+        const probCircle = document.querySelector('svg path.text-primary');
+        if(probCircle) {
+            setInterval(() => {
+                probCircle.style.opacity = '0.8';
+                setTimeout(() => {
+                    probCircle.style.opacity = '1';
+                }, 1000);
+            }, 5000);
+        }
+    </script>
+</body></html>

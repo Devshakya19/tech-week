@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#fffbff",
+                        "on-surface": "#111c2d",
+                        "surface": "#f9f9ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#e3dfff",
+                        "inverse-on-surface": "#ecf1ff",
+                        "tertiary-container": "#74747e",
+                        "on-primary-fixed": "#07006c",
+                        "on-tertiary-fixed-variant": "#46464f",
+                        "inverse-primary": "#c0c1ff",
+                        "secondary": "#4e45d5",
+                        "primary-fixed": "#e1e0ff",
+                        "outline-variant": "#c7c4d7",
+                        "surface-dim": "#cfdaf2",
+                        "on-secondary-fixed": "#100069",
+                        "surface-subtle": "#F8FAFC",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-tertiary-fixed": "#1a1b23",
+                        "surface-container": "#e7eeff",
+                        "on-background": "#111c2d",
+                        "warning": "#F59E0B",
+                        "surface-bright": "#f9f9ff",
+                        "surface-container-low": "#f0f3ff",
+                        "background": "#f9f9ff",
+                        "primary-container": "#6063ee",
+                        "outline": "#767586",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#dee8ff",
+                        "tertiary-fixed": "#e3e1ed",
+                        "on-secondary-fixed-variant": "#372abf",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#263143",
+                        "error": "#EF4444",
+                        "info": "#3B82F6",
+                        "success": "#10B981",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#d8e3fb",
+                        "secondary-container": "#6860ef",
+                        "on-tertiary-container": "#fffbff",
+                        "on-surface-variant": "#464554",
+                        "primary": "#4648d4",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#494bd6",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "tertiary-fixed-dim": "#c7c5d1",
+                        "on-primary-container": "#fffbff",
+                        "border-low-contrast": "#E2E8F0",
+                        "tertiary": "#5b5b65"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "margin-desktop": "64px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-card {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-8px);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased">
+<!-- TopNavBar -->
+<nav class="w-full h-16 bg-surface-container-lowest shadow-sm border-b border-border-low-contrast fixed top-0 z-50">
+<div class="flex justify-between items-center px-gutter max-w-[1200px] mx-auto h-full">
+<div class="flex items-center gap-base">
+<span class="font-headline-md text-headline-md font-bold text-primary">RailGuide</span>
+</div>
+<div class="hidden md:flex items-center gap-xl">
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Bookings</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Schedules</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Stations</a>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-body-sm w-64 focus:ring-2 focus:ring-primary/20" placeholder="Search destinations..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary active:opacity-80">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary active:opacity-80">help_outline</button>
+<img alt="User profile photo" class="w-8 h-8 rounded-full border border-border-low-contrast" data-alt="A professional headshot of a person with a warm, confident expression, set against a blurred city backdrop. The lighting is soft and natural, emphasizing a high-end corporate aesthetic consistent with a premium travel service. The overall mood is approachable and trustworthy, utilizing a clean, light-mode visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEOan2HV47_7wOGC12jhMehNVLNTAvamlTv5YJESr2dMcfcZ2Q0VIqclL3JBFZjVzB8eKrQjoIRAapyqVX0borzcPfms4tIphKSrnSzlYKXmwFfteuLT7VLbpOHdRUnqIZ26iyb4CG_pAIGvga6-uvYLQi_qQLNvJAa5FQ83jEyuFZD5sbQnd6RVhEi26JUwRHLrn7V5-AcI5mtxwlkd6erM7FMF5gHwSv7jqUUeP7gmiT6wpMuPet1_-MpTLrqu_oYk4OW2TObEQ"/>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative pt-16 h-[870px] overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-on-surface/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A luxurious high-speed train gliding through a breathtaking mountain landscape at sunset. The sky is painted in deep purples and warm oranges, reflecting off the polished metallic surface of the train. The scene captures a sense of grand adventure and premium travel, with sharp focus on the sleek aerodynamics of the locomotive and the pristine natural beauty of the surrounding peaks." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4ygzURLuGt5YFM_FqfyGTfH8HrvBgdt2epK-1-FGFSUtkpj3AXPMChenGqtVkrB4UQqauWwTwI1pfl17PrqClTASgD14Xc0oGwWoYHrH3C3UF5ETQIomAMkWKJtWTu0BPkJLNYyHnShmumleQOE6ykhkHBtE8AFzYZsmFuB3rhesMcRRZ1pmyldEh8LkLoq4UtdxlgTqMnl8vpcTuD97PduFREtXFhVAbhw6IPso8-7Ji4AdwUwlYR5E3_FFkZPpoAMhRyp1afuM"/>
+<div class="relative z-20 max-w-[1200px] mx-auto px-gutter h-full flex flex-col justify-center items-start">
+<div class="inline-flex items-center gap-sm bg-primary/20 backdrop-blur-md px-4 py-2 rounded-full mb-lg border border-primary/30">
+<span class="material-symbols-outlined text-primary-container text-[18px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-md text-label-md text-primary-container uppercase tracking-wider">Premium Experience</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-white max-w-2xl mb-md">Journey Beyond the Ordinary</h1>
+<p class="font-body-lg text-body-lg text-white/90 max-w-xl mb-xl">Experience the pinnacle of rail travel with our curated collection of luxury trains and scenic tourist circuits across the continent.</p>
+<div class="flex gap-md">
+<button class="px-xl py-md bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:bg-secondary active:scale-95 transition-all shadow-lg shadow-primary/30">Explore Circuits</button>
+<button class="px-xl py-md bg-white/10 backdrop-blur-md border border-white/30 text-white font-label-md text-label-md rounded-lg hover:bg-white/20 active:scale-95 transition-all">Watch Experience</button>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-gutter py-2xl">
+<!-- Section Header -->
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">The Luxury Collection</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Unrivaled hospitality on wheels</p>
+</div>
+<div class="flex gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-border-low-contrast hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-border-low-contrast hover:bg-surface-container-high transition-colors text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid for Luxury Trains -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg mb-2xl">
+<!-- Maharaja Express (Large) -->
+<div class="md:col-span-8 group relative rounded-2xl overflow-hidden bento-card shadow-sm border border-border-low-contrast bg-white h-[500px]">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="The ornate interior of a luxury dining car on the Maharaja Express. Rich wood paneling, gold-leaf accents, and velvet upholstery create an atmosphere of royal elegance. Elegant table settings with crystal glassware and fine china are ready for a gourmet meal. The lighting is warm and intimate, with large windows showing a passing landscape of historical Indian architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANsgzov4C4Z7te-6jkB7F8opEeKt5HopoQ6WxeiAeO8j1LPRwqM0-ztQa9XqMRGXUVDyn23VOqSXFOO3ijLwMh6o2FyFHA0vWEdpWN-kgu0_haA6f03hCL9TscOi6WETS8HPhTEhRpb9dDI75qN5_Z4lDjGjRLJIjZ-wEWdkQsV2svgcA5oKyDzzxVhhZnNw-a_p586ClAfzKLMSWF7bx2xMHibK37Vhf0JlhoMJtscQndHtiO0KeUUUxIyh560le0jGvlI3YKVk0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 p-xl w-full">
+<div class="flex justify-between items-end">
+<div class="text-white">
+<span class="px-3 py-1 bg-warning/90 rounded-full font-label-sm text-label-sm text-on-surface mb-md inline-block">Flagship Luxury</span>
+<h3 class="font-headline-lg text-headline-lg mb-xs">The Maharaja Express</h3>
+<div class="flex items-center gap-md text-white/80 font-body-sm text-body-sm">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">location_on</span>Heritage of India</span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">schedule</span>7 Nights / 8 Days</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-white/60 font-body-sm text-body-sm">Starts from</p>
+<p class="text-white font-headline-md text-headline-md">$4,250</p>
+<button class="mt-md bg-white text-primary px-lg py-sm rounded-lg font-label-md text-label-md hover:bg-primary-fixed transition-colors">Book Suite</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Golden Chariot -->
+<div class="md:col-span-4 group relative rounded-2xl overflow-hidden bento-card shadow-sm border border-border-low-contrast bg-white h-[500px]">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A vintage-style train cabin with modern amenities, featuring a large panoramic window looking out onto a lush tropical coastline. The room is decorated in soft cream and lavender tones, matching the RailGuide brand colors. Sunlight filters through the window, creating a serene and inviting atmosphere. The design is minimalist yet deeply comfortable, emphasizing the journey's tranquility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcVKMrLA_82fpY7xNW4rY_FC9-OpcGyoChGkWEk1HaCnwQoch-Z3wrcwHPlZHYRNp6o0zGbJZ9uoifxeWb1jVTH0pT9JNSjpyIVpq6CT6OieP6fYYmuJAnowhzx5V5xJEu2OS1BL9V5Tcf8pCr96s3x1cQtsgQHdQkpBfNudJtlg0YoTczsEEyiCSBlCFsYj8T91ptUGA8ENZYCL64zuGH8lUAyrcIm7xD1aMS0ljlD4ChUH7-gM9L3RsuH4ONh0bntu5Dp2RHhRU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-secondary-fixed/90 via-on-secondary-fixed/30 to-transparent"></div>
+<div class="absolute bottom-0 p-xl">
+<h3 class="font-headline-md text-headline-md text-white mb-xs">Golden Chariot</h3>
+<p class="text-white/80 font-body-sm text-body-sm mb-lg">Southern Splendor through the coastlines of the Deccan.</p>
+<div class="flex items-center justify-between">
+<span class="text-white font-headline-md text-headline-md">$2,800</span>
+<span class="material-symbols-outlined text-white p-2 rounded-full border border-white/30 group-hover:bg-white group-hover:text-primary transition-all">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tourist Circuits: Asymmetric Grid -->
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xl">Special Tourist Circuits</h2>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Card 1 -->
+<div class="lg:col-span-1 flex flex-col gap-md">
+<div class="bg-surface-container-low p-xl rounded-2xl border border-border-low-contrast">
+<span class="material-symbols-outlined text-primary text-[32px] mb-md">landscape</span>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-sm">Himalayan Heights</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-xl leading-relaxed">Traverse the world's highest peaks in the comfort of a temperature-controlled observation car. Includes Shimla and Leh stays.</p>
+<div class="flex items-center justify-between py-md border-t border-border-low-contrast">
+<span class="font-label-md text-label-md text-on-surface">6 Destinations</span>
+<span class="text-primary font-bold">$1,200</span>
+</div>
+</div>
+<div class="relative h-64 rounded-2xl overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A toy train winding through steep green mountains and tea plantations under a misty sky. The narrow-gauge track clings to the hillside, offering a sense of nostalgia and scale. The atmosphere is peaceful and cool, with soft morning light breaking through the clouds to highlight the vibrant greens of the forest." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhfbaFYFraczIpaaMhcpVsFjglwneqqa3Rh9u_fE5H58rhf0hRy4aEu0EHGcNZ1i1O6OmdII0wsgvndzZki6LSqc0weqjl1rphvYOlnopSmzQ8M91xhowBFZ2VSw344dWLrwCptU4hhVbDFUqFTB3EDznR9DpSEIgopHBBwdCsDN5nEhHnWdvszIYWqEiDJB_H8qZI-lU4a_ONytuNE2x6iu3DWwniKNH_oGLsCd68Xk9_lBXco7NX6aZxm7s_6_sIyr3GIKwpbc4"/>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="lg:col-span-2 relative rounded-2xl overflow-hidden shadow-md group">
+<div class="absolute inset-0 glass-effect bg-white/40 z-10 hidden group-hover:block transition-all"></div>
+<img class="w-full h-[544px] object-cover" data-alt="A sprawling desert palace illuminated at night, with a luxury train platform nearby. The architecture is intricate and majestic, with sandstone walls glowing under amber spotlights. The scene captures a night-time arrival at a desert outpost, blending historical grandeur with modern transit reliability. The color palette is rich with deep blues of the night sky and warm golds of the palace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkkT6F_da3X-t3HmT55Usfjmsl6Zj6oqPEOmuKArwyqi6bVQmxUMdquP8pDLLbUEmTEpRVD9I0UUY9MU2wcZm5tZNvYCah1ToofYocmh1-PFmYlfeRG8F4CbLvfrcdYXF52WmkzkUK0gEjdvskfZxhAmeXPuDOmkqnOA2emdo6VLLo5_FiSmowcDL2USrbBW3qYnci-Q6WVIIXC3vRMEMfpbWOSEuWIJ5NOm3QA8Gl1D03wFRI6BeUPOJA9xLfdzC1htWgKjYlqG0"/>
+<div class="absolute inset-0 bg-gradient-to-r from-on-surface/60 to-transparent z-10"></div>
+<div class="absolute inset-0 z-20 p-2xl flex flex-col justify-end max-w-lg">
+<div class="bg-white/90 p-xl rounded-xl backdrop-blur-md border border-white/20">
+<h4 class="font-headline-md text-headline-md text-primary mb-sm">Desert Odyssey</h4>
+<p class="font-body-md text-body-md text-on-surface mb-lg">Experience the mystical charm of Rajasthan's dunes and palaces with our all-inclusive circuit package.</p>
+<div class="flex gap-md">
+<div class="flex-1">
+<span class="block text-label-sm text-on-surface-variant uppercase">Includes</span>
+<span class="font-label-md text-label-md">Luxury Stays &amp; Safaris</span>
+</div>
+<div class="flex-1 text-right">
+<button class="px-lg py-sm bg-primary text-on-primary rounded-lg font-label-md">View Itinerary</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Why Choose RailGuide Tourism -->
+<section class="mt-2xl py-2xl border-t border-border-low-contrast">
+<h2 class="text-center font-headline-lg text-headline-lg mb-2xl">Why Experience Rail Tourism?</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-xl">
+<div class="text-center">
+<div class="w-16 h-16 bg-primary-fixed rounded-2xl flex items-center justify-center mx-auto mb-lg">
+<span class="material-symbols-outlined text-primary text-[32px]">verified_user</span>
+</div>
+<h5 class="font-headline-md text-headline-md text-on-surface mb-sm text-[18px]">Curated Safety</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">24/7 on-board medical and security personnel for peace of mind.</p>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 bg-primary-fixed rounded-2xl flex items-center justify-center mx-auto mb-lg">
+<span class="material-symbols-outlined text-primary text-[32px]">restaurant</span>
+</div>
+<h5 class="font-headline-md text-headline-md text-on-surface mb-sm text-[18px]">Gourmet Dining</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Chef-prepared local and international cuisines at every stop.</p>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 bg-primary-fixed rounded-2xl flex items-center justify-center mx-auto mb-lg">
+<span class="material-symbols-outlined text-primary text-[32px]">tour</span>
+</div>
+<h5 class="font-headline-md text-headline-md text-on-surface mb-sm text-[18px]">Private Guides</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Expert historians accompany you on all off-board excursions.</p>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 bg-primary-fixed rounded-2xl flex items-center justify-center mx-auto mb-lg">
+<span class="material-symbols-outlined text-primary text-[32px]">loyalty</span>
+</div>
+<h5 class="font-headline-md text-headline-md text-on-surface mb-sm text-[18px]">Priority Perks</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Exclusive access to heritage sites and cultural performances.</p>
+</div>
+</div>
+</section>
+<!-- Newsletter / CTA -->
+<section class="mt-2xl relative rounded-3xl overflow-hidden bg-on-surface text-white p-2xl">
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+<svg class="h-full w-full" viewbox="0 0 100 100">
+<circle cx="100" cy="0" fill="white" r="100"></circle>
+<circle cx="100" cy="0" fill="none" r="70" stroke="white" stroke-width="0.5"></circle>
+</svg>
+</div>
+<div class="relative z-10 max-w-xl">
+<h2 class="font-headline-lg text-headline-lg mb-md">Get Early Access to Luxury Circuits</h2>
+<p class="font-body-md text-body-md text-white/70 mb-xl">Subscribe to our concierge newsletter and receive exclusive seasonal offers on luxury train bookings and early-bird circuit invites.</p>
+<form class="flex flex-col sm:flex-row gap-md">
+<input class="flex-1 px-lg py-md bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Enter your email" type="email"/>
+<button class="px-xl py-md bg-primary hover:bg-secondary text-white font-label-md text-label-md rounded-lg transition-all active:scale-95">Subscribe</button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl bg-surface-container-low border-t border-border-low-contrast">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-[1200px] mx-auto gap-md">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="font-headline-md text-headline-md font-bold text-primary">RailGuide</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2024 RailGuide. All rights reserved.</span>
+</div>
+<div class="flex gap-xl">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+<div class="flex gap-md">
+<button class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</button>
+</div>
+</div>
+</footer>
+<!-- FAB (Suppressed for this tourism detail page context, but template placeholder if needed) -->
+<!-- Determined as focused detail journey, so FAB is suppressed to maintain premium aesthetic -->
+<script>
+        // Micro-interaction: Subtle parallax on scroll for hero image
+        window.addEventListener('scroll', () => {
+            const scroll = window.pageYOffset;
+            const heroImg = document.querySelector('header img');
+            if (heroImg) {
+                heroImg.style.transform = `translateY(${scroll * 0.3}px)`;
+            }
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        if (searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.classList.add('ring-2', 'ring-primary/40');
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.classList.remove('ring-2', 'ring-primary/40');
+            });
+        }
+    </script>
+</body></html>

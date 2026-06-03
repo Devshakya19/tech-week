@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RailGuide - Meals on Wheels</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#cfdaf2",
+                        "inverse-primary": "#c0c1ff",
+                        "primary-fixed": "#e1e0ff",
+                        "outline": "#767586",
+                        "surface-container-low": "#f0f3ff",
+                        "on-tertiary-container": "#fffbff",
+                        "error": "#EF4444",
+                        "secondary-container": "#6860ef",
+                        "on-background": "#111c2d",
+                        "info": "#3B82F6",
+                        "on-secondary-fixed-variant": "#372abf",
+                        "success": "#10B981",
+                        "tertiary": "#5b5b65",
+                        "on-tertiary-fixed-variant": "#46464f",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "background": "#f9f9ff",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary-container": "#74747e",
+                        "on-secondary-fixed": "#100069",
+                        "on-surface": "#111c2d",
+                        "on-primary-fixed": "#07006c",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-container-high": "#dee8ff",
+                        "outline-variant": "#c7c4d7",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#c7c5d1",
+                        "secondary-fixed": "#e3dfff",
+                        "surface-tint": "#494bd6",
+                        "surface-variant": "#d8e3fb",
+                        "on-secondary-container": "#fffbff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#263143",
+                        "on-surface-variant": "#464554",
+                        "secondary": "#4e45d5",
+                        "on-primary-container": "#fffbff",
+                        "inverse-on-surface": "#ecf1ff",
+                        "surface": "#f9f9ff",
+                        "surface-container": "#e7eeff",
+                        "primary-container": "#6063ee",
+                        "on-tertiary": "#ffffff",
+                        "surface-subtle": "#F8FAFC",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "warning": "#F59E0B",
+                        "on-tertiary-fixed": "#1a1b23",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#e3e1ed",
+                        "border-low-contrast": "#E2E8F0",
+                        "primary": "#4648d4",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "2xl": "48px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "headline-xl": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Manrope"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-low-contrast dark:border-outline-variant shadow-sm dark:shadow-none docked full-width top-0 z-50 sticky">
+<div class="flex justify-between items-center w-full px-md md:px-margin-desktop py-base max-w-7xl mx-auto">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" style="font-variation-settings: 'FILL' 1;">train</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">RailGuide</span>
+</div>
+<div class="hidden md:flex gap-lg items-center">
+<nav class="flex gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Search</a>
+<a class="font-label-md text-label-md text-primary dark:text-inverse-primary border-b-2 border-primary pb-1" href="#">Meals</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">My Trips</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pb-32">
+<!-- Hero Section -->
+<section class="relative h-[400px] flex items-center justify-center overflow-hidden">
+<img alt="Premium Indian Cuisine" class="absolute inset-0 w-full h-full object-cover" data-alt="A cinematic, high-angle shot of a vibrant spread of authentic Indian dishes including biryani, curries, and naan, arranged on a rustic wooden table. The lighting is warm and inviting, highlighting the rich textures and spices of the food. The overall aesthetic is premium and appetizing, utilizing a warm color palette with deep ambers and rich purples to align with a luxury travel dining experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4HL73W87Dtxz1GuZ1zWcM4X4NnEzlLgJlS2uVSdF6lp8c3BH5no6cM1ElqoT2WIa97eT2VwCkEDi1M2lSwmmDwraUprm_j0amA3AAr2y9atMjM1RNYY-7gQtmEjFMvPxsOux_48Um9vvXHY-StEjg3qGmNlx4zSOd2o2Xc2jb-wjoFaTJjDtfK8wmL9TWdhjF5v37SBwST-kAp3kcXGL-gK19BgVT-iwVRiU4pit5kRp9mQ822fad7hMnCUabr4KPd2e7_4NZuAY"/>
+<div class="absolute inset-0 bg-black/40"></div>
+<div class="relative z-10 text-center px-margin-mobile">
+<h1 class="font-headline-xl text-headline-xl text-white mb-lg md:text-5xl">Meals on Wheels</h1>
+<div class="max-w-2xl mx-auto flex flex-col md:flex-row gap-base bg-white p-sm rounded-xl shadow-lg">
+<div class="flex-1 flex items-center px-md border-b md:border-b-0 md:border-r border-low-contrast py-sm">
+<span class="material-symbols-outlined text-primary mr-sm" data-icon="location_on">location_on</span>
+<input class="w-full border-none focus:ring-0 font-body-md text-on-surface-variant placeholder:text-outline" placeholder="Select Delivery Station (e.g., New Delhi)" type="text"/>
+</div>
+<div class="flex items-center px-md py-sm">
+<span class="material-symbols-outlined text-primary mr-sm" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-md text-on-surface">Today, 24 Oct</span>
+</div>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md hover:bg-secondary transition-all active:scale-95 duration-100">
+                        Search
+                    </button>
+</div>
+</div>
+</section>
+<!-- Category Filters -->
+<section class="sticky top-[64px] bg-surface-container-lowest z-40 border-b border-low-contrast shadow-sm">
+<div class="max-w-7xl mx-auto px-md md:px-margin-desktop py-md">
+<div class="flex gap-md overflow-x-auto hide-scrollbar">
+<button class="whitespace-nowrap px-lg py-sm rounded-full bg-primary text-on-primary font-label-md transition-all">All</button>
+<button class="whitespace-nowrap px-lg py-sm rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md transition-all">Veg Thali</button>
+<button class="whitespace-nowrap px-lg py-sm rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md transition-all">Biryani</button>
+<button class="whitespace-nowrap px-lg py-sm rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md transition-all">Snacks</button>
+<button class="whitespace-nowrap px-lg py-sm rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md transition-all">Beverages</button>
+<button class="whitespace-nowrap px-lg py-sm rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md transition-all">Desserts</button>
+</div>
+</div>
+</section>
+<!-- Food List Grid -->
+<section class="max-w-7xl mx-auto px-md md:px-margin-desktop mt-2xl">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+<!-- Food Card 1 -->
+<div class="bg-white rounded-xl border border-low-contrast overflow-hidden shadow-sm hover:shadow-md transition-all group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Classic Veg Thali" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A top-down view of a traditional Indian Veg Thali served in a stainless steel platter. It features multiple small bowls containing colorful lentils, paneer curry, vegetables, rice, raita, and a crispy papadum. The scene is bright and clean with a soft shadow effect, maintaining a modern and professional corporate travel catering aesthetic with clean white backgrounds." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc19hADzZIk6NRZmALTmfGODkwSuA0KBNsZO5P4zUY7qOMwg4XzniCqY4iqudywUwhHb8R_FtAyUdo9501Q1WWXuug9ClopwnmUs4Ig8PBH2LsLIa36yEnegSHcfs1rDRnnz3OvkLuYavR2EZsMzVVav8_-XfnJ90gkfkiIIAxBVhJsqxYsGM9WuCezQw93SWRqf6u3iHKH5WDbxyqnR_icSF__mVZMaUQ6GB7pETx9A-0lzRLAuXl4KDATRnSjMSQ69szl4LQTdM"/>
+<div class="absolute top-sm right-sm bg-success/10 backdrop-blur-md px-sm py-xs rounded-lg flex items-center">
+<span class="material-symbols-outlined text-success text-[16px] mr-1" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-success">4.5 (320)</span>
+</div>
+</div>
+<div class="p-md">
+<h3 class="font-headline-md text-on-surface mb-xs">Classic Veg Thali</h3>
+<div class="flex items-center gap-xs mb-lg">
+<span class="material-symbols-outlined text-success text-[18px]" data-icon="eco">eco</span>
+<span class="text-body-sm text-on-surface-variant">Pure Vegetarian</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-primary">₹180</span>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md hover:bg-secondary transition-all active:scale-95">Add</button>
+</div>
+</div>
+</div>
+<!-- Food Card 2 -->
+<div class="bg-white rounded-xl border border-low-contrast overflow-hidden shadow-sm hover:shadow-md transition-all group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Chicken Biryani Box" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A gourmet presentation of spicy chicken biryani in a premium eco-friendly delivery box. The rice is aromatic and colorful with pieces of tender chicken, garnished with fresh cilantro and fried onions. The lighting is crisp and detailed, showcasing the high-quality textures. The visual style is minimal and functional, fitting a high-end corporate food service for travelers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5IFzhiW4OG0SkC3QOk1J8Qu9cIUSBSPZ_wOEw4NM9CLfj9AF4QILTCQqJwUsKGzInNojbb8tCrkrxdALKRZyKLpCdY5TArCVn-OW2TMYDb9mlsbSkjfQDIqolKsWwFjNm2IB1yPYsyN3_0KgEmpHK8EXJ7oWvSR4JYgEusnY0fHMvoY1aFnXEq3FxHIPnWlUavgU1Q1wQIlOYTKQEkvkLLhhup0gIVJeIMDIcM_BJleo-QksqDwZJBB1uhZDZ_vZ_Z4QzKAyQ880"/>
+<div class="absolute top-sm right-sm bg-success/10 backdrop-blur-md px-sm py-xs rounded-lg flex items-center">
+<span class="material-symbols-outlined text-success text-[16px] mr-1" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-success">4.8 (1.2k)</span>
+</div>
+</div>
+<div class="p-md">
+<h3 class="font-headline-md text-on-surface mb-xs">Chicken Biryani Box</h3>
+<div class="flex items-center gap-xs mb-lg">
+<span class="material-symbols-outlined text-error text-[18px]" data-icon="restaurant">restaurant</span>
+<span class="text-body-sm text-on-surface-variant">Non-Veg Specialty</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-primary">₹240</span>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md hover:bg-secondary transition-all active:scale-95">Add</button>
+</div>
+</div>
+</div>
+<!-- Food Card 3 -->
+<div class="bg-white rounded-xl border border-low-contrast overflow-hidden shadow-sm hover:shadow-md transition-all group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Samosa Platter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Golden-brown, crispy samosas served on a professional plating with mint and tamarind chutneys. The triangles are perfectly shaped and have a flaky texture visible under soft, studio lighting. The color palette is composed of warm golden yellows and deep greens, creating a calm yet appetizing mood suitable for a corporate travel catering interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAagamR4ZZmGSbRfYsPlhHkplzFdgDpjwdoZiH1gVlUXNceSKvrAsKgldAhIm311fIg9V9SX8jF-wX9hFQ39LXJtzx4xImQbNAtplrqYTOPyqEIuPng3UIksILLI0CAzGGj6mgjYYFmyfZhfzuVR7CubasbgcfgsaXQN901R3p5NN_sKIzILgvuV8YipYCA-QUCp88iF-BXCBdrCgOw5OEZNSVS4tYC_USfXsQ8kx73h1ZlWvZoCpjwfBUFpQx97XqG6z5phNxsuW0"/>
+<div class="absolute top-sm right-sm bg-success/10 backdrop-blur-md px-sm py-xs rounded-lg flex items-center">
+<span class="material-symbols-outlined text-success text-[16px] mr-1" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-success">4.3 (185)</span>
+</div>
+</div>
+<div class="p-md">
+<h3 class="font-headline-md text-on-surface mb-xs">Samosa Platter</h3>
+<div class="flex items-center gap-xs mb-lg">
+<span class="material-symbols-outlined text-success text-[18px]" data-icon="eco">eco</span>
+<span class="text-body-sm text-on-surface-variant">Popular Snack</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-primary">₹120</span>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md hover:bg-secondary transition-all active:scale-95">Add</button>
+</div>
+</div>
+</div>
+<!-- Food Card 4 -->
+<div class="bg-white rounded-xl border border-low-contrast overflow-hidden shadow-sm hover:shadow-md transition-all group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Masala Chai Pot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Steaming hot Indian Masala Chai being poured into a traditional clay cup. The background is slightly blurred with soft morning light, emphasizing the steam and the rich milky brown color of the tea. The aesthetic is clean, warm, and inviting, aligning with the reliable and ease-of-movement brand identity of RailGuide." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBe8EAN9GiN5uOntiByBwDgRn7u6maxc6zli_K7hybGWRYOefjsSKL49QHn9_u8QT2p5JrZnlK5eanLlFXMr_Jj-3hX1zAgHyXWEq9WOo8fuYSUIT5nkf6gr0cqYDsaTrrsPOHg1GjeyE0EgmfmT0lXkR0-YVC8tGAwt-KwvfCiR1Ip6hcQESDIbxwgJ2SaV3fwIZA9pQhaSYHZCZUpDkZ783oA59X46mkZm5gUz7lmdPa1G8_ubvxpYQKrlnkIl6w8nkaZMeLlKg"/>
+<div class="absolute top-sm right-sm bg-success/10 backdrop-blur-md px-sm py-xs rounded-lg flex items-center">
+<span class="material-symbols-outlined text-success text-[16px] mr-1" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-success">4.9 (540)</span>
+</div>
+</div>
+<div class="p-md">
+<h3 class="font-headline-md text-on-surface mb-xs">Masala Chai Pot</h3>
+<div class="flex items-center gap-xs mb-lg">
+<span class="material-symbols-outlined text-info text-[18px]" data-icon="coffee">coffee</span>
+<span class="text-body-sm text-on-surface-variant">Hot Beverage</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-primary">₹60</span>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md hover:bg-secondary transition-all active:scale-95">Add</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Cart Management Bottom Bar -->
+<div class="fixed bottom-0 left-0 w-full z-50 p-md pointer-events-none">
+<div class="max-w-4xl mx-auto pointer-events-auto">
+<div class="glass-effect border border-primary/20 rounded-2xl shadow-2xl p-md flex items-center justify-between animate-bounce-subtle">
+<div class="flex items-center gap-md">
+<div class="bg-primary-container p-sm rounded-xl text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="shopping_basket" style="font-variation-settings: 'FILL' 1;">shopping_basket</span>
+</div>
+<div>
+<p class="font-headline-md text-primary">₹360</p>
+<p class="font-label-sm text-on-surface-variant">2 Items in Cart</p>
+</div>
+</div>
+<div class="flex gap-md">
+<button class="hidden md:flex bg-surface-container-high text-on-surface-variant px-lg py-sm rounded-xl font-label-md hover:bg-surface-dim transition-all">
+                        View Cart
+                    </button>
+<button class="bg-secondary text-white px-xl py-sm rounded-xl font-label-md shadow-lg shadow-secondary/20 hover:scale-105 transition-all active:scale-95 flex items-center gap-xs">
+                        Check Out
+                        <span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-40 flex justify-around items-center px-4 py-2 lg:hidden bg-surface dark:bg-inverse-surface border-t border-low-contrast dark:border-outline-variant shadow-lg md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-4 py-1">
+<span class="material-symbols-outlined" data-icon="restaurant" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<span class="font-label-sm text-label-sm">Meals</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span class="font-label-sm text-label-sm">Trips</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="stars">stars</span>
+<span class="font-label-sm text-label-sm">Loyalty</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for Add buttons
+        document.querySelectorAll('button').forEach(button => {
+            if (button.innerText === 'Add') {
+                button.addEventListener('click', function() {
+                    const originalText = this.innerText;
+                    this.innerText = 'Added!';
+                    this.classList.remove('bg-primary');
+                    this.classList.add('bg-success');
+                    setTimeout(() => {
+                        this.innerText = originalText;
+                        this.classList.remove('bg-success');
+                        this.classList.add('bg-primary');
+                    }, 1500);
+                });
+            }
+        });
+    </script>
+</body></html>

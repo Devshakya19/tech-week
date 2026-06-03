@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terms of Service | RailGuide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#fffbff",
+                        "on-surface": "#111c2d",
+                        "surface": "#f9f9ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#e3dfff",
+                        "inverse-on-surface": "#ecf1ff",
+                        "tertiary-container": "#74747e",
+                        "on-primary-fixed": "#07006c",
+                        "on-tertiary-fixed-variant": "#46464f",
+                        "inverse-primary": "#c0c1ff",
+                        "secondary": "#4e45d5",
+                        "primary-fixed": "#e1e0ff",
+                        "outline-variant": "#c7c4d7",
+                        "surface-dim": "#cfdaf2",
+                        "on-secondary-fixed": "#100069",
+                        "surface-subtle": "#F8FAFC",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-tertiary-fixed": "#1a1b23",
+                        "surface-container": "#e7eeff",
+                        "on-background": "#111c2d",
+                        "warning": "#F59E0B",
+                        "surface-bright": "#f9f9ff",
+                        "surface-container-low": "#f0f3ff",
+                        "background": "#f9f9ff",
+                        "primary-container": "#6063ee",
+                        "outline": "#767586",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#dee8ff",
+                        "tertiary-fixed": "#e3e1ed",
+                        "on-secondary-fixed-variant": "#372abf",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#263143",
+                        "error": "#EF4444",
+                        "info": "#3B82F6",
+                        "success": "#10B981",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#d8e3fb",
+                        "secondary-container": "#6860ef",
+                        "on-tertiary-container": "#fffbff",
+                        "on-surface-variant": "#464554",
+                        "primary": "#4648d4",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#494bd6",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "tertiary-fixed-dim": "#c7c5d1",
+                        "on-primary-container": "#fffbff",
+                        "border-low-contrast": "#E2E8F0",
+                        "tertiary": "#5b5b65"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "margin-desktop": "64px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9ff;
+            color: #111c2d;
+            scroll-behavior: smooth;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(8px);
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        .prose-section {
+            transition: transform 0.3s ease;
+        }
+        .prose-section:hover {
+            transform: translateX(4px);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md bg-surface">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface w-full h-16 border-b border-border-low-contrast dark:border-outline-variant shadow-sm sticky top-0 z-50 glass-nav">
+<div class="flex justify-between items-center px-gutter max-w-[1200px] mx-auto h-full">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">RailGuide</span>
+</div>
+<nav class="hidden md:flex items-center gap-xl">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors active:opacity-80" href="#">Bookings</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors active:opacity-80" href="#">Schedules</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors active:opacity-80" href="#">Stations</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary dark:text-inverse-primary p-2 hover:bg-surface-container rounded-full transition-all">notifications</button>
+<button class="material-symbols-outlined text-primary dark:text-inverse-primary p-2 hover:bg-surface-container rounded-full transition-all">help_outline</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User profile photo" data-alt="A clean, professional studio headshot of a friendly business traveler against a soft neutral background. The lighting is bright and high-key, matching a corporate modern aesthetic. The individual wears professional attire, and the overall image quality is crisp with a shallow depth of field, emphasizing reliability and professional trust in a modern UI context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjK5Q6orumCjJ_AYI3NJKZD7tGuwcNnvt3BNYy3Dhc2FE4b2lKukkcHFqn6idKaUgFmVLKsptnycdA6t93E_JyI0TGU5hfPSAFlD4BGOk8SI_ajb3Phdq1IGkCwwr066wdvBVz4pOx7eCieLROQTnJLybz_RKE2K0jeA5nrYrZ2bNBaD_2VnKgtkc-Y3RtPQeKcfg58A2U_Qm83HYZ_TKzD9dJ702-7O_wD9g3iCJFCIjkCZ3KDmZH9LmJuWtF7ANEKhVX5vm0CHc"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-gutter py-2xl grid grid-cols-1 md:grid-cols-12 gap-xl">
+<!-- Sticky Left Navigation for Terms Sections -->
+<aside class="hidden md:block md:col-span-3">
+<div class="sticky top-24 space-y-md">
+<h3 class="font-label-md text-label-md text-outline uppercase tracking-wider">On this page</h3>
+<nav class="flex flex-col gap-sm">
+<a class="font-label-md text-label-md py-2 px-md rounded-lg bg-secondary-fixed text-on-secondary-fixed font-bold transition-all border-l-4 border-primary" href="#introduction">Introduction</a>
+<a class="font-label-md text-label-md py-2 px-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#responsibilities">User Responsibilities</a>
+<a class="font-label-md text-label-md py-2 px-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#payment">Payment Terms</a>
+<a class="font-label-md text-label-md py-2 px-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#liability">Limitation of Liability</a>
+<a class="font-label-md text-label-md py-2 px-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#termination">Termination</a>
+</nav>
+<div class="mt-xl p-md bg-primary-container rounded-xl text-on-primary-container">
+<p class="font-label-md text-label-md font-bold mb-xs">Need help?</p>
+<p class="font-body-sm text-body-sm opacity-90 mb-md">Our legal team is available for clarification on any terms.</p>
+<button class="bg-surface-container-lowest text-primary font-label-md text-label-md px-md py-sm rounded-lg w-full shadow-sm hover:shadow-md transition-all">Contact Support</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<div class="md:col-span-9 space-y-2xl">
+<!-- Header Section -->
+<section class="space-y-md border-b border-outline-variant pb-xl" id="introduction">
+<div class="flex items-center gap-sm text-primary">
+<span class="material-symbols-outlined">gavel</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-widest">Legal Framework</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Terms of Service</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Effective Date: June 1, 2024. These terms govern your access to and use of RailGuide’s booking platform, mobile application, and station services.
+                </p>
+<div class="flex gap-md mt-md">
+<div class="flex items-center gap-xs px-md py-sm bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-[18px]">update</span>
+<span class="font-label-sm text-label-sm">Last updated: 2 days ago</span>
+</div>
+<div class="flex items-center gap-xs px-md py-sm bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span class="font-label-sm text-label-sm">Download PDF</span>
+</div>
+</div>
+</section>
+<!-- User Responsibilities Bento Section -->
+<section class="space-y-lg" id="responsibilities">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed">person_check</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">User Responsibilities</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="p-lg bg-surface-container-lowest border border-border-low-contrast rounded-xl shadow-sm prose-section">
+<h4 class="font-label-md text-label-md text-primary mb-sm">Account Integrity</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Users must provide accurate, current, and complete information during registration. You are solely responsible for maintaining the confidentiality of your credentials.</p>
+</div>
+<div class="p-lg bg-surface-container-lowest border border-border-low-contrast rounded-xl shadow-sm prose-section">
+<h4 class="font-label-md text-label-md text-primary mb-sm">Acceptable Use</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">You agree not to use RailGuide for any unlawful purpose, including fraud, harassment, or attempts to disrupt service infrastructure.</p>
+</div>
+<div class="md:col-span-2 p-lg bg-surface-container-lowest border border-border-low-contrast rounded-xl shadow-sm prose-section flex items-start gap-lg">
+<div class="hidden sm:block">
+<span class="material-symbols-outlined text-warning text-[48px]">info</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-sm">Boarding Compliance</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Travelers must present valid identification alongside their RailGuide digital ticket. Failure to comply with carrier-specific safety regulations may result in boarding denial without refund.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Payment Terms - Tonal Layering -->
+<section class="bg-surface-container-low rounded-2xl p-xl space-y-lg" id="payment">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">payments</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Payment Terms</h2>
+</div>
+<div class="space-y-md">
+<div class="flex flex-col md:flex-row gap-xl">
+<div class="flex-1 space-y-sm">
+<h3 class="font-label-md text-label-md font-bold text-on-surface">Booking &amp; Fees</h3>
+<p class="text-on-surface-variant">All ticket prices are inclusive of standard taxes. A convenience fee may be applied to digital transactions, which will be clearly displayed before final confirmation.</p>
+</div>
+<div class="flex-1 space-y-sm">
+<h3 class="font-label-md text-label-md font-bold text-on-surface">Refund Policy</h3>
+<p class="text-on-surface-variant">Refund eligibility depends on the ticket type purchased (Flexible vs. Saver). Standard processing time for approved refunds is 5-10 business days.</p>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-success" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-md text-label-md">Secure Payment Processing via Tier-1 Providers</span>
+</div>
+<div class="flex gap-sm">
+<div class="w-8 h-5 bg-surface-container rounded-sm border border-outline-variant"></div>
+<div class="w-8 h-5 bg-surface-container rounded-sm border border-outline-variant"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Liability Glass Card -->
+<section class="space-y-lg" id="liability">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-error-container">security_update_warning</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Limitation of Liability</h2>
+</div>
+<div class="relative overflow-hidden p-xl border border-border-low-contrast rounded-2xl bg-white shadow-sm">
+<div class="absolute top-0 right-0 p-xl opacity-5">
+<span class="material-symbols-outlined text-[120px]">shield</span>
+</div>
+<div class="relative z-10 space-y-md">
+<p class="font-body-lg text-body-lg leading-relaxed">
+                            RailGuide acts as an intermediary booking agent. To the maximum extent permitted by law, RailGuide shall not be liable for any indirect, incidental, or consequential damages resulting from:
+                        </p>
+<ul class="space-y-sm list-none">
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-error mt-1">remove_circle_outline</span>
+<span>Train delays, cancellations, or equipment failures managed by third-party carriers.</span>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-error mt-1">remove_circle_outline</span>
+<span>Loss or damage to personal property during transit.</span>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-error mt-1">remove_circle_outline</span>
+<span>External factors including weather, strikes, or civil unrest.</span>
+</li>
+</ul>
+<div class="mt-xl pt-lg border-t border-dashed border-outline-variant">
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-outline">Maximum Recovery</p>
+<p class="font-body-md text-body-md font-bold mt-xs">Our total liability is limited to the cost of the ticket purchased through the platform.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA / Agreement -->
+<section class="p-2xl bg-on-surface text-surface rounded-3xl flex flex-col items-center text-center space-y-lg shadow-xl">
+<h3 class="font-headline-md text-headline-md">By using RailGuide, you agree to these terms.</h3>
+<p class="max-w-md opacity-80">We recommend printing a copy for your records or saving the PDF version available at the top of this page.</p>
+<div class="flex gap-md">
+<button class="px-xl py-md bg-primary text-white font-label-md text-label-md rounded-lg hover:bg-secondary-container transition-all active:scale-95 shadow-lg">I Understand</button>
+<button class="px-xl py-md border border-outline-variant text-white font-label-md text-label-md rounded-lg hover:bg-white/10 transition-all">Support Center</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface w-full py-xl border-t border-border-low-contrast dark:border-outline-variant mt-2xl">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-[1200px] mx-auto gap-md">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">RailGuide</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">© 2024 RailGuide. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-lg">
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors active:opacity-70" href="#">Support</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors active:opacity-70" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-primary dark:text-inverse-primary underline" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors active:opacity-70" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+<!-- Back to Top Mobile Button -->
+<button class="md:hidden fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-transform" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+<script>
+        // Micro-interaction for smooth scrolling and active state highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('aside nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 120)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('bg-secondary-fixed', 'text-on-secondary-fixed', 'font-bold', 'border-l-4', 'border-primary');
+                link.classList.add('text-on-surface-variant');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('bg-secondary-fixed', 'text-on-secondary-fixed', 'font-bold', 'border-l-4', 'border-primary');
+                    link.classList.remove('text-on-surface-variant');
+                }
+            });
+        });
+    </script>
+</body></html>
